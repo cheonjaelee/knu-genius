@@ -186,7 +186,8 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
       <div class="name" id="piName"></div>
       <div class="ko" id="piKo"></div>
       <div id="piTitle"></div>
-      <p style="margin:14px 0 0"><span class="mute" data-t="email">Email</span> <a id="piMail"></a><br><span class="mute" data-t="phone">Phone</span> <span id="piPhone"></span></p>
+      <p style="margin:14px 0 0"><span class="mute" data-t="email">Email</span> <a id="piMail"></a><br><span class="mute" data-t="phone">Phone</span> <span id="piPhone"></span><br><span class="mute">Office</span> <span id="piOffice"></span></p>
+      <p class="mute" id="piAddr" style="margin:6px 0 0;font-size:.9em;line-height:1.5"></p>
       <div class="pills" id="piLinks"></div>
       <img class="pfp" src="images/profile.jpg" alt="Cheonjae Lee" onerror="this.remove()">
     </div>
@@ -255,13 +256,15 @@ const T={
   h_research:'Research areas',h_pi:'Principal investigator',h_members:'Members',h_pubs:'Publications',h_news:'News',exp:'Experience',edu:'Education',service:'Professional service and affiliations',teach:'Teaching',alumni:'Alumni',
   journals:'Journal articles',review:'Under review',books:'Books & working papers',confs:'Conference presentations',intl:'International',dom:'Domestic',wip:'Work in progress',email:'Email',phone:'Phone',
   contact:'Contact',join:'Join us',join_text:'Interested in joining as a master’s, Ph.D. or undergraduate researcher? Send us an email.',
-  addr:'Department of Real Estate<br>College of Social Sciences<br>Kangwon National University',search:'Search title, author or journal',none:'No matching items.',
+  addr:'Room 315, College of Social Sciences<br>Department of Real Estate, Kangwon National University<br>1 Kangwondaehak-gil, Chuncheon-si<br>Gangwon-do 24341, Republic of Korea',search:'Search title, author or journal',none:'No matching items.',
   f_j:'All journals',f_intl:'International',f_dom:'Domestic (KCI)',
   s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Talks & presentations',
   k_j:'Journal articles',k_ci:'SSCI·SCIE articles',k_m:'Graduate researchers',k_n:'News items, last 2 years',
   all:'All',more:n=>`Show all news (${n})`,less:'Show recent only',read:'Read in Korean',
   tags:{award:'Awards',talk:'Talks',lab:'Lab',lecture:'Lectures',media:'Media',conference:'Conferences',exchange:'Exchange'},
   latest:'Latest'}};
+const OFFICE='Room 315, College of Social Sciences';
+const ADDR=['Department of Real Estate, Kangwon National University','1 Kangwondaehak-gil, Chuncheon-si, Gangwon-do 24341, Republic of Korea'];
 const lang='en';
 const t=k=>T[lang][k];
 const TYPES=[['j','f_j'],['intl','f_intl'],['dom','f_dom']];
@@ -335,7 +338,7 @@ function render(){
   $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i>${esc(r.area)}</h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   const pi=lab.pi,P=lang==='ko'?{...pi,...pi.ko}:pi;
   $('piName').textContent=lang==='ko'?P.name:pi.name;$('piKo').textContent=lang==='ko'?P.sub:pi.nameKo;$('piTitle').textContent=P.title;
-  $('piMail').textContent=pi.email;$('piMail').href='mailto:'+pi.email;$('piPhone').textContent=pi.phone;
+  $('piMail').textContent=pi.email;$('piMail').href='mailto:'+pi.email;$('piPhone').textContent=pi.phone;$('piOffice').textContent=OFFICE;$('piAddr').innerHTML=ADDR.map(esc).join('<br>');
   $('piLinks').innerHTML=pi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   $('exp').innerHTML=P.experience.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}</span></li>`).join('');
   $('edu').innerHTML=pi.education.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></li>`).join('');
