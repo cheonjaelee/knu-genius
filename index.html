@@ -124,6 +124,7 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .news summary{cursor:pointer;font-size:14px;color:var(--link);font-weight:500;padding:6px 0;list-style:none}
 .news summary::-webkit-details-marker{display:none}
 .news .full{white-space:pre-line;color:var(--ink);font-size:15px;margin:4px 0 0}
+.ext{display:inline-block;margin-top:6px;font-size:14px;font-weight:500}
 .ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ppl span{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--mute)}
 @media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat>:nth-child(3){display:none}}
@@ -313,8 +314,8 @@ function renderNews(){
   $('newsTags').innerHTML=tags.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===ntag}">${esc(k==='all'?t('all'):T[lang].tags[k])}<span>${k==='all'?news.length:news.filter(n=>n.tag===k).length}</span></button>`).join('');
   const list=news.filter(n=>ntag==='all'||n.tag===ntag);
   const feat=list.slice(0,3),rest=list.slice(3),shown=showAll?rest:rest.slice(0,7);
-  $('newsFeat').innerHTML=feat.map(n=>`<article class="card2">${photo(n)}<div class="body"><span class="k">${esc(T[lang].tags[n.tag])} · ${esc(fmt(n.date))}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p><details><summary>${esc(t('read'))}</summary><p class="full" lang="ko" style="display:block;-webkit-line-clamp:unset">${esc(n.body)}</p></details></div></article>`).join('');
-  $('newsList').innerHTML=shown.map(n=>`<li><time datetime="${esc(n.date)}">${esc(fmt(n.date))}</time><div class="row"><div style="flex:1"><span class="k">${esc(T[lang].tags[n.tag])}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p><details><summary>${esc(t('read'))}</summary><p class="full" lang="ko">${esc(n.body)}</p></details>${ppl(n)}</div>${photo(n,'thumb')}</div></li>`).join('');
+  $('newsFeat').innerHTML=feat.map(n=>`<article class="card2">${photo(n)}<div class="body"><span class="k">${esc(T[lang].tags[n.tag])} · ${esc(fmt(n.date))}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p>${n.link?`<a class="ext" href="${esc(n.link)}" target="_blank" rel="noopener">Read article ↗</a>`:''}<details><summary>${esc(t('read'))}</summary><p class="full" lang="ko" style="display:block;-webkit-line-clamp:unset">${esc(n.body)}</p></details></div></article>`).join('');
+  $('newsList').innerHTML=shown.map(n=>`<li><time datetime="${esc(n.date)}">${esc(fmt(n.date))}</time><div class="row"><div style="flex:1"><span class="k">${esc(T[lang].tags[n.tag])}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p>${n.link?`<a class="ext" href="${esc(n.link)}" target="_blank" rel="noopener">Read article ↗</a>`:''}<details><summary>${esc(t('read'))}</summary><p class="full" lang="ko">${esc(n.body)}</p></details>${ppl(n)}</div>${photo(n,'thumb')}</div></li>`).join('');
   $('moreNews').hidden=rest.length<=7;
   $('moreNews').textContent=showAll?t('less'):t('more')(list.length);
 }
