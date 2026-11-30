@@ -189,7 +189,55 @@
         "통일부 통일교육위원 (2024 – 현재)",
         "홍천군 경계결정위원회, 강원특별자치도 지적재조사위원회 등 지방자치단체 위원"
       ]
-    }
+    },
+    "service_groups": [
+      {
+        "group": "Editorial and peer review",
+        "items": [
+          "Review Editor (Safe and Just Resource Management), Frontiers in Sustainable Resource Management",
+          "Expert Reviewer, IPCC Special Report on Climate Change and Cities (SRCITIES)",
+          "Reviewer (SCIE/Scopus): Land Use Policy, Environmental Science and Pollution Research, Land, Sustainability, World Review of Science, Technology and Sustainable Development, International Journal of Environmental Research and Public Health, Local Development and Society, Frontiers in Sustainable Cities, Frontiers in Environmental Science, International Journal of Real Estate Studies, Nordic Journal of Surveying and Real Estate Research",
+          "Reviewer (KCI): The Korea Spatial Planning Review, Real Estate Industry Research, Journal of the Residential Environment Institute of Korea, SH Urban Research & Insight, Land and Housing Review, Journal of the Korean Society of Cadastre, Journal of the Korean Cadastre Information Association, Journal of Cadastre & Land Information, Journal of Government Property Studies, Korea Real Estate Review, Housing Finance Research"
+        ]
+      },
+      {
+        "group": "Academic societies",
+        "items": [
+          "Residential Environment Institute of Korea: Director, Vice Chair of Academic Committee (2024 – 2025), Academic Committee Chair (2026 – present)",
+          "Korea Real Estate Analysts Association: Director (2025 – present), Vice Chair of Land Publicness Committee (2026 – present)",
+          "Korean Cadastre Information Association: Director (2025 – present)",
+          "Korean Society of Cadastre: Director (2025 – present)",
+          "Korean Society for Government Property Studies: Academic Committee Chair (2024 – 2025), Editorial Board (2025 – present)",
+          "Korea Association of Real Estate Law: Director of Planning (2024 – 2025)"
+        ]
+      },
+      {
+        "group": "Government and public committees",
+        "items": [
+          "Working Committee on Landmine Response, Ministry of National Defense (2026 – present)",
+          "Construction Advisory Expert, Korea Industrial Complex Corporation (2026 – present)",
+          "Advisory Council Member, National Unification Advisory Council (2025 – present); Chair of Public Communication Subcommittee, Chuncheon Council (2025 – present)",
+          "Management Evaluation Committee for Local Public Enterprises (2025)",
+          "Advisory and Review Committee, Abandoned Mine Area Development Program, Korea Mine Rehabilitation and Mineral Resources Corporation (2024 – present)",
+          "Unification Education Commissioner, Ministry of Unification (2024 – present)",
+          "Gangwon State Cadastral Resurvey Committee (2026 – present)",
+          "Gangwon Council for Sustainable Development (2024 – present)",
+          "Inje County Planning Committee (2026 – present)",
+          "Hongcheon County Planning Committee (2024 – present)",
+          "Hongcheon County Boundary Determination Committee (2024 – present)",
+          "Chuncheon City Real Estate Price Disclosure Committee (2024 – present)",
+          "Chuncheon City Public Property Review Committee (2024 – present)",
+          "Chuncheon City Academic Research Service Committee (2024 – present)"
+        ]
+      },
+      {
+        "group": "Kangwon National University",
+        "items": [
+          "KNU GB-P3L (PBL) Education Innovation Committee (2026 – present)",
+          "Adjunct Researcher, Unification Gangwon Institute, KNU (2024 – present)"
+        ]
+      }
+    ]
   },
   "ko": {
     "affiliation": "강원대학교 사회과학대학 부동산학과",
