@@ -51,6 +51,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .research>div:first-child h3 i{background:var(--coral)}
 .research ul{margin:0;padding:0;list-style:none;color:var(--mute)}
 .research li{padding:3px 0}
+.research h3{font-weight:500}
+.research h3 .ac{font-weight:700}
+.namenote{margin:14px 0 0;font-size:14px;color:var(--mute)}
 .pi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
 .card{background:var(--tint);border-radius:10px;padding:24px}
 .pi .name{font:700 30px/1.1 "IBM Plex Sans KR",sans-serif}
@@ -179,6 +182,7 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
 <section class="band" id="research"><div class="wrap">
   <h2 data-t="h_research">Research areas</h2>
   <div class="research" id="areas"></div>
+  <p class="namenote">GENIUS takes its letters from our six research areas, and its meaning from the PI’s given name, Cheonjae (천재), which means “genius” in Korean.</p>
 </div></section>
 
 <section class="band" id="professor" style="background:var(--tint)"><div class="wrap">
@@ -267,6 +271,7 @@ const T={
   latest:'Latest'}};
 const OFFICE='Room 315, College of Social Sciences';
 const ADDR=['Department of Real Estate, Kangwon National University','1 Kangwondaehak-gil, Chuncheon-si, Gangwon-do 24341, Republic of Korea'];
+const hl=a=>{const i=a.lastIndexOf(' ');return esc(a.slice(0,i+1))+'<span class="ac">'+esc(a[i+1])+'</span>'+esc(a.slice(i+2))};
 const lang='en';
 const t=k=>T[lang][k];
 const TYPES=[['j','f_j'],['intl','f_intl'],['dom','f_dom']];
@@ -337,7 +342,7 @@ function render(){
   $('fAddr').innerHTML=t('addr');$('q').placeholder=t('search');
   const L=lang==='ko'?lab.ko:lab;
   $('tagline').textContent=lab.tagline;$('aff').textContent=L.affiliation;$('intro').textContent=L.intro;
-  $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i>${esc(r.area)}</h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i>${hl(r.area)}</h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   const pi=lab.pi,P=lang==='ko'?{...pi,...pi.ko}:pi;
   $('piName').textContent=lang==='ko'?P.name:pi.name;$('piKo').textContent=lang==='ko'?P.sub:pi.nameKo;$('piTitle').textContent=P.title;
   $('piMail').textContent=pi.email;$('piMail').href='mailto:'+pi.email;$('piPhone').textContent=pi.phone;$('piOffice').textContent=OFFICE;$('piAddr').innerHTML=ADDR.map(esc).join('<br>');
