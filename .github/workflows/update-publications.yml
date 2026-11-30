@@ -1,0 +1,31 @@
+name: Update publications
+
+# Every Monday 09:17 KST, look for new papers by ORCID and open a pull request.
+on:
+  schedule:
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/update_publications.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/publications
+          commit-message: "Add new publications found by ORCID"
+          title: "New publications found"
+          body: |
+            New works linked to ORCID 0000-0001-9149-2714.
+            Check type (intl/dom/book), index (SSCI/SCIE/KCI) and the title, remove `"review": true`, then merge.
+          add-paths: data/publications.json
