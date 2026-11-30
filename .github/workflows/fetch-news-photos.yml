@@ -1,0 +1,26 @@
+name: Fetch news photos
+
+# Run once from the Actions tab to copy the photos from the old Google Site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 pillow
+      - run: python scripts/fetch_news_images.py
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add images/news
+          git diff --cached --quiet || git commit -m "Add news photos from Google Site"
+          git push
