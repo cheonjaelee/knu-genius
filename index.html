@@ -342,7 +342,7 @@ function render(){
   $('fAddr').innerHTML=t('addr');$('q').placeholder=t('search');
   const L=lang==='ko'?lab.ko:lab;
   $('tagline').textContent=lab.tagline;$('aff').textContent=L.affiliation;$('intro').textContent=L.intro;
-  $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i>${hl(r.area)}</h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i><span>${hl(r.area)}</span></h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   const pi=lab.pi,P=lang==='ko'?{...pi,...pi.ko}:pi;
   $('piName').textContent=lang==='ko'?P.name:pi.name;$('piKo').textContent=lang==='ko'?P.sub:pi.nameKo;$('piTitle').textContent=P.title;
   $('piMail').textContent=pi.email;$('piMail').href='mailto:'+pi.email;$('piPhone').textContent=pi.phone;$('piOffice').textContent=OFFICE;$('piAddr').innerHTML=ADDR.map(esc).join('<br>');
