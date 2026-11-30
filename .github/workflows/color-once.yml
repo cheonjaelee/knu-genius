@@ -1,0 +1,29 @@
+name: One-time member colors
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Color member initials by program
+        run: |
+          python3 - <<'PY'
+          p = "index.html"
+          s = open(p, encoding="utf-8").read()
+          old = "style=\"${i%3===1?'background:var(--coral)':''}\""
+          new = "style=\"background:${/Ph\\.D/.test(m.program)?'var(--blue)':/B\\.A\\.?–M\\.A/.test(m.program)?'var(--coral)':'#0f8b8d'}\""
+          assert s.count(old) == 1, s.count(old)
+          open(p, "w", encoding="utf-8").write(s.replace(old, new))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Color member initials by degree program"
+          git push
