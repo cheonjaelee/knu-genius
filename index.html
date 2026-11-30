@@ -293,13 +293,13 @@ function drawMap(areas){
   s.innerHTML=out;
 }
 
-const href=p=>p.doi?'https://doi.org/'+p.doi:(p.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title));
+const href=p=>p.kci?'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId='+p.kci:p.doi?'https://doi.org/'+p.doi:(p.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title));
 function renderPubs(){
   const q=$('q').value.trim().toLowerCase();
   const hit=p=>!q||(p.title+(p.title_en||'')+p.authors+p.venue).toLowerCase().includes(q);
   const list=pubs.filter(p=>(ptype==='j'?(p.type==='intl'||p.type==='dom'):p.type===ptype)&&hit(p));
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
-  $('pubs').innerHTML=years.length?years.map(y=>`<div class="year"><b>${esc(y)}</b><div>${list.filter(p=>p.year===y).map(p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.doi?'DOI':p.url?'KCI':'Scholar')} ↗</span></div></div>`).join('')}</div></div>`).join(''):`<p class="mute">${esc(t('none'))}</p>`;
+  $('pubs').innerHTML=years.length?years.map(y=>`<div class="year"><b>${esc(y)}</b><div>${list.filter(p=>p.year===y).map(p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`).join('')}</div></div>`).join(''):`<p class="mute">${esc(t('none'))}</p>`;
   const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
   lite('review','review');lite('book','books');lite('iconf','iconf');lite('dconf','dconf');lite('wip','wip');
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t2===ptype));
