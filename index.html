@@ -66,6 +66,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .plain{margin:0;padding-left:18px;color:var(--ink)}
 .plain li{padding:3px 0}
+.plain .sg{list-style:none;margin:14px 0 4px -18px;font-weight:600;color:var(--mute);font-size:14px}
 details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .person{border:1px solid var(--line);border-radius:10px;padding:20px}
@@ -335,7 +336,7 @@ function render(){
   $('piLinks').innerHTML=pi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   $('exp').innerHTML=P.experience.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}</span></li>`).join('');
   $('edu').innerHTML=pi.education.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></li>`).join('');
-  $('service').innerHTML=P.service.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('service').innerHTML=(pi.service_groups||[{group:'',items:P.service}]).map(g=>`${g.group?`<li class="sg">${esc(g.group)}</li>`:''}${g.items.map(x=>`<li>${esc(x)}</li>`).join('')}`).join('');
   $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(lang==='ko'?(k==='Graduate'?'대학원':'학부'):k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
   const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
   $('people').innerHTML=mem.current.map((m,i)=>`<div class="person"><div class="mono" style="background:${/Ph\.D/.test(m.program)?'var(--blue)':/B\.A\.?–M\.A/.test(m.program)?'var(--coral)':'#0f8b8d'}">${esc(lang==='ko'&&m.ko?m.ko.slice(1):ini(m.name))}</div><h3>${esc(lang==='ko'&&m.ko?m.ko:m.name)}<span class="ko">${esc(lang==='ko'?(m.ko?m.name:''):m.ko)}</span></h3><div class="prog">${esc(lang==='ko'?m.program_ko:m.program)} · ${esc(m.since)} –</div><ul>${(lang==='ko'?m.interests_ko:m.interests).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
