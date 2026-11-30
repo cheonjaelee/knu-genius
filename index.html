@@ -103,6 +103,7 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .lite{list-style:none;margin:0;padding:0}
 .lite li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .lite li>b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.sub2{font-size:15px;font-weight:600;color:var(--mute);margin:20px 0 6px}
 .lite li.ny{grid-template-columns:minmax(0,1fr)}
 .lite small{display:block;color:var(--mute);font-size:13px}
 .confs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
@@ -220,8 +221,10 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
   <ul class="lite" id="review"></ul>
   <h3 class="sub" data-t="books">Books &amp; working papers</h3>
   <ul class="lite" id="books"></ul>
-  <h3 class="sub" data-t="confs">Conference presentations</h3>
-  <div class="confs"><div><h4 data-t="intl">International</h4><ul class="lite" id="iconf"></ul></div><div><h4 data-t="dom">Domestic</h4><ul class="lite" id="dconf"></ul></div></div>
+  <h3 class="sub">Talks &amp; presentations</h3>
+  <h4 class="sub2">Conference papers</h4><ul class="lite" id="confs"></ul>
+  <h4 class="sub2">Invited talks &amp; seminars</h4><ul class="lite" id="talks"></ul>
+  <h4 class="sub2">Discussant &amp; session chair</h4><ul class="lite" id="discs"></ul>
   <h3 class="sub" data-t="wip">Work in progress</h3>
   <ul class="lite" id="wip"></ul>
 </div></section>
@@ -254,7 +257,7 @@ const T={
   contact:'Contact',join:'Join us',join_text:'Interested in joining as a master’s, Ph.D. or undergraduate researcher? Send us an email.',
   addr:'Department of Real Estate<br>College of Social Sciences<br>Kangwon National University',search:'Search title, author or journal',none:'No matching items.',
   f_j:'All journals',f_intl:'International',f_dom:'Domestic (KCI)',
-  s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Conference presentations',
+  s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Talks & presentations',
   k_j:'Journal articles',k_ci:'SSCI·SCIE articles',k_m:'Graduate researchers',k_n:'News items, last 2 years',
   all:'All',more:n=>`Show all news (${n})`,less:'Show recent only',read:'Read in Korean',
   tags:{award:'Awards',talk:'Talks',lab:'Lab',lecture:'Lectures',media:'Media',conference:'Conferences',exchange:'Exchange'},
@@ -301,7 +304,7 @@ function renderPubs(){
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
   $('pubs').innerHTML=years.length?years.map(y=>`<div class="year"><b>${esc(y)}</b><div>${list.filter(p=>p.year===y).map(p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`).join('')}</div></div>`).join(''):`<p class="mute">${esc(t('none'))}</p>`;
   const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
-  lite('review','review');lite('book','books');lite('iconf','iconf');lite('dconf','dconf');lite('wip','wip');
+  lite('review','review');lite('book','books');const grp=(types,id)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));$(id).innerHTML=l.length?l.map(p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class="chip ${io?'':'k'}">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`}).join(''):'<li class="mute">—</li>'};grp(['iconf','dconf'],'confs');grp(['talk'],'talks');grp(['disc'],'discs');lite('wip','wip');
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t2===ptype));
 }
 
@@ -344,7 +347,7 @@ function render(){
   const jn=k=>pubs.filter(p=>k==='j'?(p.type==='intl'||p.type==='dom'):p.type===k).length;
   $('filters').innerHTML=TYPES.map(([k,l])=>`<button type="button" data-t2="${k}">${esc(t(l))}<span>${jn(k)}</span></button>`).join('');
   const n=k=>pubs.filter(p=>p.type===k).length,ci=pubs.filter(p=>['SSCI','SCIE'].includes(p.index)).length;
-  $('pubStats').innerHTML=[[n('intl'),`${t('s_intl')} (${t('s_ci')} ${ci})`,''],[n('dom'),t('s_dom'),''],[n('book'),t('s_book'),'minor'],[n('iconf')+n('dconf'),t('s_conf'),'minor']].map(([v,l,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('pubStats').innerHTML=[[n('intl'),`${t('s_intl')} (${t('s_ci')} ${ci})`,''],[n('dom'),t('s_dom'),''],[n('book'),t('s_book'),'minor'],[n('iconf')+n('dconf')+n('talk'),t('s_conf'),'minor']].map(([v,l,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
   const yr=new Date().getFullYear();
   $('kf').innerHTML=[[jn('j'),t('k_j')],[ci,t('k_ci')],[mem.current.length,t('k_m')],[news.filter(x=>+x.date.slice(0,4)>=yr-1).length,t('k_n')]].map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
   $('fContact').innerHTML=`<a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a><br>${esc(pi.phone)}`;
