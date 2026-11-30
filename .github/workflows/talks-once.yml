@@ -1,0 +1,40 @@
+name: One-time talks groups
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Split talks into three groups
+        run: |
+          python3 - <<'PY'
+          import json
+          E = json.loads("[[\"<h3 class=\\\"sub\\\" data-t=\\\"confs\\\">Conference presentations</h3>\\n  <div class=\\\"confs\\\"><div><h4 data-t=\\\"intl\\\">International</h4><ul class=\\\"lite\\\" id=\\\"iconf\\\"></ul></div><div><h4 data-t=\\\"dom\\\">Domestic</h4><ul class=\\\"lite\\\" id=\\\"dconf\\\"></ul></div></div>\", \"<h3 class=\\\"sub\\\">Talks &amp; presentations</h3>\\n  <h4 class=\\\"sub2\\\">Conference papers</h4><ul class=\\\"lite\\\" id=\\\"confs\\\"></ul>\\n  <h4 class=\\\"sub2\\\">Invited talks &amp; seminars</h4><ul class=\\\"lite\\\" id=\\\"talks\\\"></ul>\\n  <h4 class=\\\"sub2\\\">Discussant &amp; session chair</h4><ul class=\\\"lite\\\" id=\\\"discs\\\"></ul>\"], [\"lite('iconf','iconf');lite('dconf','dconf');\", \"const grp=(types,id)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));$(id).innerHTML=l.length?l.map(p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class=\\\"chip ${io?'':'k'}\\\">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`}).join(''):'<li class=\\\"mute\\\">—</li>'};grp(['iconf','dconf'],'confs');grp(['talk'],'talks');grp(['disc'],'discs');\"], [\"[n('iconf')+n('dconf'),t('s_conf'),'minor']\", \"[n('iconf')+n('dconf')+n('talk'),t('s_conf'),'minor']\"], [\"s_conf:'Conference presentations'\", \"s_conf:'Talks & presentations'\"], [\".lite li.ny{\", \".sub2{font-size:15px;font-weight:600;color:var(--mute);margin:20px 0 6px}\\n.lite li.ny{\"]]")
+          p = "index.html"
+          s = open(p, encoding="utf-8").read()
+          for o, n in E:
+              assert s.count(o) == 1, (o[:40], s.count(o))
+              s = s.replace(o, n)
+          open(p, "w", encoding="utf-8").write(s)
+          P = json.loads("[{\"type\": \"talk\", \"year\": 2026, \"date\": \"2026-09-18\", \"authors\": \"이천재\", \"title\": \"은퇴자가 찾아오는 도시, 인구감소 시대 지역정주 전략\", \"venue\": \"2026 강원특별시대 글로벌포럼\", \"index\": \"\"}, {\"type\": \"talk\", \"year\": 2026, \"date\": \"2026-08-05\", \"authors\": \"이천재\", \"title\": \"AI와 데이터로 보는 미래 부동산\", \"venue\": \"KNU 전공체험 프로그램 특강, 강원대학교\", \"index\": \"\"}, {\"type\": \"talk\", \"year\": 2026, \"date\": \"2026-07-24\", \"authors\": \"이천재\", \"title\": \"디지털 트윈은 만들었는데, 인재 트윈은 언제?: 공간정보 조직의 디지털 전환 분석\", \"venue\": \"AI시대 공간정보 인재 양성을 위한 세미나, 강원대학교·국토지리정보원\", \"index\": \"\"}, {\"type\": \"talk\", \"year\": 2026, \"date\": \"2026-06-16\", \"authors\": \"이천재\", \"title\": \"왜 지금 '도시'인가? SDG 11 & No Net Land Take\", \"venue\": \"춘천 SDGs 시민대학, 춘천지속가능발전협의회\", \"index\": \"\"}, {\"type\": \"talk\", \"year\": 2026, \"date\": \"2026-01-15\", \"authors\": \"이천재\", \"title\": \"학생 참여는 어떻게 설계되는가: P3L로 다시 보는 강의 구조\", \"venue\": \"강원대학교 교수법 특강\", \"index\": \"\"}, {\"type\": \"talk\", \"year\": 2025, \"date\": \"2025-04-16\", \"authors\": \"이천재\", \"title\": \"수업, 다시 생각하기\", \"venue\": \"강원대학교 수요교수법 특강\", \"index\": \"\"}, {\"type\": \"disc\", \"year\": 2026, \"date\": \"2026-06-13\", \"authors\": \"\", \"title\": \"Organizer (Academic Committee Chair)\", \"venue\": \"한국주거환경학회 춘계학술대회, 강원대학교\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2026, \"date\": \"2026-05-29\", \"authors\": \"\", \"title\": \"Discussant · 국유지 관리제도 유연화와 복합개발 지원 방향 세션\", \"venue\": \"한국부동산분석학회 춘계학술대회, 연세대학교 미래캠퍼스\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2026, \"date\": \"2026-04-23\", \"authors\": \"\", \"title\": \"Session chair · 대학원 세션 토지 및 주택 분과\", \"venue\": \"대한국토·도시계획학회 춘계산학학술대회\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-12-05\", \"authors\": \"\", \"title\": \"Moderator (opening) and discussant\", \"venue\": \"한국공유재산학회 동계학술대회\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-11-28\", \"authors\": \"\", \"title\": \"Discussant · 대학원 세션\", \"venue\": \"한국부동산분석학회 하반기 학술대회, 경기대학교\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-09-25\", \"authors\": \"\", \"title\": \"Discussant · 강원특별자치도의 공간 혁신 방안\", \"venue\": \"한국도시설계학회 강원지회 세미나, 삼척\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-08-26\", \"authors\": \"\", \"title\": \"Discussant · Rental housing and housing finance in Korea\", \"venue\": \"Korea–Iran Housing Policy Seminar, Korean Embassy in Iran (online)\", \"index\": \"\", \"intl\": true}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-07-04\", \"authors\": \"\", \"title\": \"Discussant · 부양의 필요성과 상속분: 북한상속법 제19조\", \"venue\": \"한국부동산법학회 창립 40주년 기념 학술대회, 한양대학교\", \"index\": \"\", \"intl\": false}, {\"type\": \"disc\", \"year\": 2025, \"date\": \"2025-05-31\", \"authors\": \"\", \"title\": \"Moderator\", \"venue\": \"한국주거환경학회 춘계학술대회, 경희대학교\", \"index\": \"\", \"intl\": false}]")
+          pp = "data/publications.json"
+          L = json.load(open(pp, encoding="utf-8"))
+          for x in L:
+              if x["type"] == "dconf" and x["title"].startswith("청년이 머무는 지역"):
+                  x["type"] = "talk"; x["venue"] = "2025 강원 지속가능발전 포럼, KT&G 상상마당"; x["date"] = "2025-11-17"
+          if not any(x["type"] == "disc" for x in L):
+              L += P
+          open(pp, "w", encoding="utf-8").write(json.dumps(L, ensure_ascii=False, indent=0))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json index.html && git commit -m "Group talks: conference papers, invited talks, discussant"
+          git push
