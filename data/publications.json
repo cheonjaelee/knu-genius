@@ -14,7 +14,10 @@
 "authors": "정문기, 이천재",
 "title": "국토정보 조사·관리 전문기관의 디지털 전환 수용 요인 분석: LX 구성원의 인식을 중심으로",
 "venue": "지적과 국토정보, 56(1), 108–126",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART003358817",
+"title_en": "An Empirical Study on Digital Transformation Adoption Factors in Land Information Survey and Management Organizations Using the TOE Framework: Evidence from LX Employees’ Perceptions",
+"doi": "10.22640/lxsiri.2026.56.1.108"
 },
 {
 "type": "dconf",
@@ -104,7 +107,8 @@
 "venue": "국토계획, 61(5), 64–82",
 "index": "KCI",
 "doi": "10.17208/jkpa.2026.10.61.5.64",
-"title_en": "A Study on the Military-Urban Nexus: Focusing on the Perceptions of Military Personnel Stationed in Changwon Special City"
+"title_en": "A Study on the Military-Urban Nexus: Focusing on the Perceptions of Military Personnel Stationed in Changwon Special City",
+"kci": "ART003400979"
 },
 {
 "type": "dom",
@@ -114,7 +118,8 @@
 "venue": "부동산학연구, 32(3), 89–108",
 "index": "KCI",
 "doi": "10.19172/kreaa.32.3.5",
-"title_en": "Evolution and Issues in Station-Area Development Discourse in Major Cities of Gangwon Province: Chuncheon, Wonju, and Gangneung"
+"title_en": "Evolution and Issues in Station-Area Development Discourse in Major Cities of Gangwon Province: Chuncheon, Wonju, and Gangneung",
+"kci": "ART003388358"
 },
 {
 "type": "intl",
@@ -196,7 +201,8 @@
 "venue": "부동산법학, 29(4), 313–343",
 "index": "KCI",
 "doi": "10.32989/rel.2025.29.4.313",
-"title_en": "An HLP-Based Policy Framework for Transitional Reconstruction on the Korean Peninsula: Reconceptualizing the Pinheiro Principles and Policy Design Principles"
+"title_en": "An HLP-Based Policy Framework for Transitional Reconstruction on the Korean Peninsula: Reconceptualizing the Pinheiro Principles and Policy Design Principles",
+"kci": "ART003296093"
 },
 {
 "type": "dom",
@@ -204,7 +210,10 @@
 "authors": "정헌, 최운덕, 이천재",
 "title": "외국인 유학생의 주거 불안정, 지역사회는 어떻게 대응할 것인가? 춘천시 지역 연계 주거지원 플랫폼 구축을 중심으로",
 "venue": "주거환경, 23(4), 129–151",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART003284269",
+"title_en": "How Can Communities Respond to Housing Insecurity among International Students? Developing a Community-Based Housing Support Platform in Chuncheon, South Korea",
+"doi": "10.22313/reik.2025.23.4.129"
 },
 {
 "type": "dom",
@@ -214,7 +223,8 @@
 "venue": "한국지적정보학회지, 27(3), 1–32",
 "index": "KCI",
 "doi": "10.46416/jkcia.2025.12.27.3.1",
-"title_en": "Identifying Digital Transformation Adoption Factors in National Spatial Information Institutions: A TOE Framework Approach"
+"title_en": "Identifying Digital Transformation Adoption Factors in National Spatial Information Institutions: A TOE Framework Approach",
+"kci": "ART003278565"
 },
 {
 "type": "dom",
@@ -224,7 +234,8 @@
 "venue": "사회과학연구, 64(1), 31–56",
 "index": "KCI",
 "doi": "10.22418/jss.2025.4.64.1.31",
-"title_en": "Addressing Gaps in Youth Housing Policy: Challenges and Solutions Based on Insights from University Students in Chuncheon"
+"title_en": "Addressing Gaps in Youth Housing Policy: Challenges and Solutions Based on Insights from University Students in Chuncheon",
+"kci": "ART003202912"
 },
 {
 "type": "dom",
@@ -232,7 +243,10 @@
 "authors": "이천재, 이병재",
 "title": "국토·도시·인프라 ODA 사업의 성과관리 체계 비교분석 연구: EDCF, KOICA, 국토교통부 사례를 중심으로",
 "venue": "한국지역개발학회지, 36(5), 75–96",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART003154013",
+"title_en": "Comparative Analysis of Performance Management Systems for Korea’s Land, Urban and Infrastructure ODA Projects: Cases of EDCF, KOICA and MOLIT",
+"doi": "10.22885/KRDA.2024.36.5.75"
 },
 {
 "type": "dom",
@@ -242,7 +256,8 @@
 "venue": "한국지적정보학회지, 26(2), 22–40",
 "index": "KCI",
 "doi": "10.46416/jkcia.2024.08.26.2.22",
-"title_en": "Analyzing the Knowledge Structure of the Journal of the Korean Cadastre Information Association using Text Mining"
+"title_en": "Analyzing the Knowledge Structure of the Journal of the Korean Cadastre Information Association using Text Mining",
+"kci": "ART003107738"
 },
 {
 "type": "dom",
@@ -250,7 +265,10 @@
 "authors": "이천재",
 "title": "토지행정과 디지털 전환: 주요 글로벌 의제 검토를 중심으로",
 "venue": "한국지적학회지, 40(2), 99–116",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART003107485",
+"title_en": "Land Administration and Digital Transformation: Focusing on the Major Global Agendas",
+"doi": "10.22988/ksc.2024.40.2.008"
 },
 {
 "type": "dom",
@@ -260,15 +278,19 @@
 "venue": "한국지적정보학회지, 24(2), 102–127",
 "index": "KCI",
 "doi": "10.46416/jkcia.2022.08.24.2.102",
-"title_en": "An Analysis of Global Digital Knowledge Sharing Platforms on National Territorial Policy and its Implications"
+"title_en": "An Analysis of Global Digital Knowledge Sharing Platforms on National Territorial Policy and its Implications",
+"kci": "ART002867043"
 },
 {
 "type": "dom",
 "year": 2022,
 "authors": "이천재",
 "title": "독일 뮌헨 믹스: 부담가능주택과 소셜 믹스의 연계",
-"venue": "국토연구, 65–90",
-"index": "KCI"
+"venue": "국토연구, 112, 65–90",
+"index": "KCI",
+"kci": "ART002826216",
+"title_en": "A Munich Mix: Integrating Affordable Housing with the Social Mix in Germany",
+"doi": "10.15793/kspr.2022.112..004"
 },
 {
 "type": "dom",
@@ -277,7 +299,8 @@
 "title": "Analysis of the Regeneration Plans for the Icknield Port Loop Regeneration Scheme in Birmingham",
 "venue": "한국지적정보학회지, 17(1), 161–193",
 "index": "KCI",
-"url": "http://dspace.kci.go.kr/handle/kci/1245122"
+"url": "http://dspace.kci.go.kr/handle/kci/1245122",
+"kci": "ART001986086"
 },
 {
 "type": "dom",
@@ -285,7 +308,8 @@
 "authors": "김태훈, 권혁진, 이천재",
 "title": "Critical Reviews on Concept of Spatial Planning: From the Perspective of ESDP and PCPA in 2004 in the UK",
 "venue": "지적과 국토정보, 45(1), 99–122",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART002012648"
 },
 {
 "type": "dom",
@@ -293,7 +317,10 @@
 "authors": "이동현, 이천재",
 "title": "지적 혁신을 위한 크라우드소싱 적용 가능성에 관한 연구",
 "venue": "한국지적학회지, 28(2), 55–70",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART001720548",
+"title_en": "A Study on the Applicability of Crowdsourcing for Cadastral Reform",
+"doi": "10.22988/ksc.2012.28.2.005"
 },
 {
 "type": "dom",
@@ -303,7 +330,8 @@
 "venue": "한국지적정보학회지, 14(1), 163–187",
 "index": "KCI",
 "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001675648",
-"title_en": "A Study on the Sustainable Parcel Management"
+"title_en": "A Study on the Sustainable Parcel Management",
+"kci": "ART001675648"
 },
 {
 "type": "dom",
@@ -311,7 +339,9 @@
 "authors": "김영학, 이천재",
 "title": "지적정의의 모호성에 관한 연구",
 "venue": "한국지적정보학회지, 13(1), 147–170",
-"index": "KCI"
+"index": "KCI",
+"kci": "ART001561237",
+"title_en": "A Study on the Ambiguity in the Definition of Cadastre"
 },
 {
 "type": "book",
