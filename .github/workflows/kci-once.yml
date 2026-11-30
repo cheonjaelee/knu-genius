@@ -1,0 +1,31 @@
+name: One-time KCI links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Link KCI papers to their KCI pages
+        run: |
+          python3 - <<'PY'
+          p = "index.html"
+          s = open(p, encoding="utf-8").read()
+          o1 = "const href=p=>p.doi?'https://doi.org/'+p.doi:(p.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title));"
+          n1 = "const href=p=>p.kci?'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId='+p.kci:p.doi?'https://doi.org/'+p.doi:(p.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title));"
+          o2 = "${esc(p.doi?'DOI':p.url?'KCI':'Scholar')} ↗"
+          n2 = "${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗"
+          assert s.count(o1) == 1 and s.count(o2) == 1
+          open(p, "w", encoding="utf-8").write(s.replace(o1, n1).replace(o2, n2))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Open KCI papers on KCI"
+          git push
