@@ -1,0 +1,248 @@
+{
+  "name": "GENIUS Lab",
+  "tagline": "Housing, Land and Property for Spatial Futures",
+  "affiliation": "Department of Real Estate, College of Social Sciences, Kangwon National University",
+  "intro": "GENIUS Lab studies Housing, Land and Property (HLP) systems for sustainable, forward-looking spatial futures. We connect land governance, the built environment, spatial networks, geospatial information, post-conflict peacebuilding and planning systems, to make real estate policy and spatial development more responsible, innovative and equitable.",
+  "research": [
+    {
+      "area": "Land Governance",
+      "topics": [
+        "Land Administration",
+        "Land Tenure Security",
+        "Land Value Capture"
+      ]
+    },
+    {
+      "area": "Built Environment",
+      "topics": [
+        "Inclusive Smart Cities",
+        "Housing for Youth & Aging",
+        "Climate Adaptation in Urban Housing Systems"
+      ]
+    },
+    {
+      "area": "Spatial Networks",
+      "topics": [
+        "Urban-Rural Linkages",
+        "Social Network Dynamics",
+        "Knowledge Network Structure"
+      ]
+    },
+    {
+      "area": "Geospatial Information",
+      "topics": [
+        "Urban Remote Sensing",
+        "Geospatial Data Policy",
+        "Proptech Ecosystems"
+      ]
+    },
+    {
+      "area": "Korean Unification",
+      "topics": [
+        "North Korean Real Estate Policy",
+        "HLP Rights in Post-conflict Peacebuilding",
+        "Cross-border Development Zones"
+      ]
+    },
+    {
+      "area": "Planning Systems",
+      "topics": [
+        "Spatial Planning",
+        "Balanced Regional Development",
+        "Territorial Impact Assessments"
+      ]
+    }
+  ],
+  "pi": {
+    "name": "Cheonjae Lee, Dr.-Ing.",
+    "nameKo": "이천재",
+    "title": "Assistant Professor, Department of Real Estate, College of Social Sciences, Kangwon National University",
+    "email": "cheonjae.lee@kangwon.ac.kr",
+    "phone": "033-250-6836",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=Oq_pLsUAAAAJ&hl=en"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0001-9149-2714"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/profile/Cheonjae-Lee"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/cheonjaelee/"
+      },
+      {
+        "label": "X (Twitter)",
+        "url": "https://twitter.com/cheonjae_lee"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/cheonjaelee"
+      }
+    ],
+    "experience": [
+      {
+        "when": "2023 – now",
+        "what": "Assistant Professor, Department of Real Estate, Kangwon National University"
+      },
+      {
+        "when": "2021 – 2023",
+        "what": "Associate Research Fellow, Global Development Partnership Center (GDPC), Korea Research Institute for Human Settlements (KRIHS)"
+      },
+      {
+        "when": "2020",
+        "what": "Visiting Researcher, Graduate School of Environmental Studies, Seoul National University"
+      },
+      {
+        "when": "2018 – 2021",
+        "what": "Research Scientist, Chair of Land Management, Technical University of Munich (TUM)"
+      }
+    ],
+    "education": [
+      {
+        "when": "2021",
+        "what": "Dr.-Ing., Civil, Geo and Environmental Engineering (Land Management), Technical University of Munich",
+        "note": "A Divided Nation: Land Tenure, Governance and the Korean (Re-)unification · Advisor: Walter Timo de Vries"
+      },
+      {
+        "when": "2014",
+        "what": "M.Sc., Urban and Regional Planning, University of Birmingham",
+        "note": "Parcelization and place diversity in UK urban regeneration · Advisor: Austin Barber"
+      },
+      {
+        "when": "2013",
+        "what": "M.P.A., Department of Land Management, Cheongju University",
+        "note": "Land parcel management from the policy network perspective · Advisor: Young Hag Kim"
+      },
+      {
+        "when": "2011",
+        "what": "B.P.A., Department of Land Management, Cheongju University",
+        "note": ""
+      }
+    ],
+    "service": [
+      "Review Editor, Frontiers in Sustainable Resource Management (Safe and Just Resource Management)",
+      "Expert Reviewer, IPCC Special Report on Climate Change and Cities (SRCITIES)",
+      "Reviewer: Land Use Policy, Land, Sustainability, International Journal of Real Estate Studies",
+      "Reviewer: The Korea Spatial Planning Review, Journal of the Korean Society of Cadastre and other KCI journals",
+      "Korea Residential Environment Institute: Director, Academic Committee Chair (2026 – now)",
+      "Korean Real Estate Analysis Association: Director (2025 – now), Vice Chair of Land Publicness Committee (2026 – now)",
+      "Korea Cadastral Information Association, Korean Cadastral Society: Director (2025 – now)",
+      "Korean Society for Government Property Studies: Academic Committee Chair (2024 – 2025), Editorial Committee (2025 – now)",
+      "Unification Education Commissioner, Ministry of Unification (2024 – now)",
+      "Hongcheon County Boundary Determination Committee, Gangwon Cadastral Resurvey Committee and other local government roles"
+    ],
+    "teaching": {
+      "Undergraduate": [
+        "Real Estate, Society and Economy",
+        "Land Policy",
+        "Housing Policy",
+        "Cadastral Science and Cadastral Relations Laws",
+        "Cadastral Survey and Practice"
+      ],
+      "Graduate": [
+        "Housing Policy and Estimation",
+        "Land Market & Policy",
+        "Management of National Property",
+        "International Real Estate Theory",
+        "Study on Land Use Regulation",
+        "A Traditional Thought in Land Utility",
+        "Land Policy"
+      ]
+    },
+    "ko": {
+      "name": "이천재",
+      "sub": "Cheonjae Lee, Dr.-Ing.",
+      "title": "강원대학교 사회과학대학 부동산학과 조교수",
+      "experience": [
+        {
+          "when": "2023 – 현재",
+          "what": "강원대학교 부동산학과 조교수"
+        },
+        {
+          "when": "2021 – 2023",
+          "what": "국토연구원 글로벌개발협력센터 부연구위원"
+        },
+        {
+          "when": "2020",
+          "what": "서울대학교 환경대학원 방문연구원"
+        },
+        {
+          "when": "2018 – 2021",
+          "what": "독일 뮌헨공과대학교(TUM) 토지관리 연구실 연구원"
+        }
+      ],
+      "service": [
+        "Frontiers in Sustainable Resource Management 리뷰 에디터",
+        "IPCC 도시와 기후변화 특별보고서(SRCITIES) 전문가 검토위원",
+        "SCIE/Scopus 학술지 심사위원: Land Use Policy, Land, Sustainability, International Journal of Real Estate Studies 등",
+        "KCI 학술지 심사위원: 국토연구, 한국지적학회지 등",
+        "한국주거환경학회 이사, 학술위원장 (2026 – 현재)",
+        "한국부동산분석학회 이사 (2025 – 현재), 토지공공성위원회 부위원장 (2026 – 현재)",
+        "한국지적정보학회, 한국지적학회 이사 (2025 – 현재)",
+        "한국공유재산학회 학술위원장 (2024 – 2025), 편집위원 (2025 – 현재)",
+        "통일부 통일교육위원 (2024 – 현재)",
+        "홍천군 경계결정위원회, 강원특별자치도 지적재조사위원회 등 지방자치단체 위원"
+      ]
+    }
+  },
+  "ko": {
+    "affiliation": "강원대학교 사회과학대학 부동산학과",
+    "intro": "GENIUS Lab은 지속가능하고 미래지향적인 공간을 위해 주택·토지·재산(HLP) 체계를 연구합니다. 토지 거버넌스, 건조환경, 공간 네트워크, 공간정보, 분쟁 이후 평화구축, 계획체계를 서로 연결하여, 부동산 정책과 공간 개발이 더 책임 있고 혁신적이며 공정해지도록 돕는 것을 목표로 합니다.",
+    "research": [
+      {
+        "area": "토지 거버넌스",
+        "topics": [
+          "토지행정",
+          "토지 권리 안정성",
+          "개발이익 환수"
+        ]
+      },
+      {
+        "area": "건조환경",
+        "topics": [
+          "포용적 스마트시티",
+          "청년·고령 주거",
+          "도시 주거체계의 기후 적응"
+        ]
+      },
+      {
+        "area": "공간 네트워크",
+        "topics": [
+          "도농 연계",
+          "사회 네트워크 동학",
+          "지식 네트워크 구조"
+        ]
+      },
+      {
+        "area": "공간정보",
+        "topics": [
+          "도시 원격탐사",
+          "공간정보 정책",
+          "프롭테크 생태계"
+        ]
+      },
+      {
+        "area": "한반도 통일",
+        "topics": [
+          "북한 부동산 정책",
+          "분쟁 이후 평화구축과 HLP 권리",
+          "접경 개발구역"
+        ]
+      },
+      {
+        "area": "계획체계",
+        "topics": [
+          "공간계획",
+          "국가균형발전",
+          "국토영향평가"
+        ]
+      }
+    ]
+  }
+}

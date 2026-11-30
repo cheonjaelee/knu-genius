@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENIUS Lab · KNU</title>
+<meta name="description" content="GENIUS Lab, Department of Real Estate, Kangwon National University — Housing, Land and Property for Spatial Futures">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE academic lab website: confident, ordered, calm detail
+   IDEA a cadastral map sheet: parcels, boundaries, a legend of research areas
+   PICTURE generated parcel map across the hero; six highlighted parcels are the research areas
+   COLOUR white ground, deep cadastral blue band, coral accent for the marked parcel, cool tint panels
+   TYPE IBM Plex Sans KR throughout, weight carries the hierarchy
+   LAYOUT title and intro across the top of the blue band, map full-width beneath; sections below in two columns, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f26);--ink:light-dark(#10131f,#e9ecf8);--mute:light-dark(#596075,#a0a8c6);--line:light-dark(#e2e5ee,#222b52);--tint:light-dark(#eef1fd,#111a42);--blue:light-dark(#1b3fd1,#142a8c);--coral:#ff6b4a;--link:light-dark(#1b3fd1,#9fb3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font:700 clamp(30px,4vw,44px)/1.05 "IBM Plex Sans KR",sans-serif;margin-bottom:24px}
+h3{font-size:18px;font-weight:600;letter-spacing:0}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 19px/1 "IBM Plex Sans KR",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;background:var(--coral);display:inline-block}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-size:15px}
+.links a:hover{background:var(--tint)}
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font:700 clamp(46px,8vw,104px)/.95 "IBM Plex Sans KR",sans-serif;letter-spacing:-.03em}
+.hero .tag{font-size:clamp(18px,2vw,22px);margin-top:14px;opacity:.95}
+.hero .aff{font-size:14px;opacity:.8;margin-top:8px}
+.hero p{margin:0;font-size:16px;color:#e6eaff}
+.map{position:relative;height:clamp(260px,32vw,380px);margin-top:clamp(28px,4vw,48px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map text{font:600 13px "IBM Plex Sans KR",sans-serif}
+.research{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.research>div{background:var(--bg);padding:22px 22px 24px}
+.research h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.research h3 i{width:12px;height:12px;flex:none;background:var(--blue)}
+.research>div:first-child h3 i{background:var(--coral)}
+.research ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+.research li{padding:3px 0}
+.pi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.card{background:var(--tint);border-radius:10px;padding:24px}
+.pi .name{font:700 30px/1.1 "IBM Plex Sans KR",sans-serif}
+.pi .ko{font-size:18px;color:var(--mute);margin:4px 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills a{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+.pills a:hover{border-color:var(--link)}
+.tl{list-style:none;margin:0 0 28px;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl small{display:block;color:var(--mute);font-size:14px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.plain{margin:0;padding-left:18px;color:var(--ink)}
+.plain li{padding:3px 0}
+details summary{cursor:pointer;font-weight:600;padding:10px 0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.person{border:1px solid var(--line);border-radius:10px;padding:20px}
+.mono{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 19px "IBM Plex Sans KR",sans-serif;color:#fff;background:var(--blue);margin-bottom:14px}
+.person h3{font-size:18px}
+.person .ko{color:var(--mute);font-weight:400;margin-left:6px}
+.person .prog{font-size:14px;color:var(--link);margin:4px 0 10px;font-weight:500}
+.person ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.alumni{margin-top:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button span{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+#q{font:inherit;font-size:16px;width:min(100%,360px);min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:20px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.year{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;border-top:2px solid var(--ink);padding-top:12px;margin-top:20px}
+.year>b{font:700 26px/1 "IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.pub{padding:0 0 14px}
+.pub .t{font-weight:600}
+.pub .ko{font-size:14px;color:var(--mute);margin:1px 0 2px}
+.pub .a{color:var(--mute);font-size:15px}
+.pub .v{font-size:15px;font-style:italic}
+.chip{display:inline-block;font-size:12px;font-style:normal;font-weight:600;padding:1px 8px;border-radius:4px;background:var(--tint);color:var(--link);margin-left:6px;vertical-align:1px}
+.chip.k{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#b23a1d,#ffab98)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:24px}
+.stats div{padding:14px 16px 14px 0}
+.stats b{display:block;font:700 clamp(30px,4vw,44px)/1 "IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.stats .minor b{font-size:clamp(22px,2.6vw,28px);color:var(--mute)}
+.sub{font-size:22px;font-weight:600;margin:36px 0 14px}
+.pub .d{font-size:13px;margin-left:8px;color:var(--mute);font-style:normal}
+.pub .t a,.tl2{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.pub .t a:hover,.tl2:hover{color:var(--link);text-decoration-color:currentColor}
+.lite{list-style:none;margin:0;padding:0}
+.lite li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.lite li>b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.lite li.ny{grid-template-columns:minmax(0,1fr)}
+.lite small{display:block;color:var(--mute);font-size:13px}
+.confs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.confs h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.confs{grid-template-columns:minmax(0,1fr)}}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.kf b{display:block;font:700 clamp(30px,4vw,46px)/1 "IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.kf span{display:block;font-size:14px;color:#dfe5ff;margin-top:6px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:8px}
+.card2{background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card2 .body{padding:16px 18px 18px}
+.card2 h3{font-size:17px;margin:6px 0 6px}
+.card2 p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ph{position:relative;aspect-ratio:3/2;background:var(--blue);overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.none{background:linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/38px 100%,linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/100% 30px,var(--blue)}
+.ph.none::after{content:attr(data-k);position:absolute;left:14px;bottom:12px;color:#fff;font:700 22px "IBM Plex Sans KR",sans-serif}
+.thumb{width:132px;flex:none;border-radius:6px}
+.news .row{display:flex;gap:16px;align-items:flex-start}
+.news details{margin-top:6px}
+.news summary{cursor:pointer;font-size:14px;color:var(--link);font-weight:500;padding:6px 0;list-style:none}
+.news summary::-webkit-details-marker{display:none}
+.news .full{white-space:pre-line;color:var(--ink);font-size:15px;margin:4px 0 0}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ppl span{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--mute)}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat>:nth-child(3){display:none}}
+@media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr)}.feat>:nth-child(3){display:flex}.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{width:88px}}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.news time{font:700 18px/1.3 "IBM Plex Sans KR",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.news .k{font-size:13px;font-weight:600;color:var(--link)}
+.news h3{font-size:17px;margin:2px 0 4px}
+.news p{margin:0;color:var(--mute);font-size:15px}
+.more{font:inherit;min-height:44px;margin-top:16px;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer a{color:#fff}
+footer h3{margin-bottom:8px}
+footer p{margin:0;color:#e6eaff;font-size:15px}
+.fine{font-size:13px;opacity:.75;margin-top:28px}
+@media(max-width:900px){.research{grid-template-columns:repeat(2,minmax(0,1fr))}.pi{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top,.cols2,footer .wrap{grid-template-columns:minmax(0,1fr)}.research{grid-template-columns:minmax(0,1fr)}.news li,.year,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.links{margin-left:0;width:100%}.brand{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map path{animation:none!important}}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>GENIUS Lab</a>
+  <div class="links">
+    <a href="#research" data-t="nav_research">Research</a><a href="#professor" data-t="nav_prof">Professor</a><a href="#members" data-t="nav_members">Members</a><a href="#publications" data-t="nav_pubs">Publications</a><a href="#news" data-t="nav_news">News</a><a href="#contact" data-t="nav_contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>GENIUS Lab</h1>
+        <div class="tag" id="tagline"></div>
+        <div class="aff" id="aff"></div>
+      </div>
+      <p id="intro"></p>
+    </div>
+    <div class="kf" id="kf"></div>
+    <div class="map" aria-hidden="true"><svg id="map"></svg></div>
+  </div>
+</header>
+
+<section class="band" id="research"><div class="wrap">
+  <h2 data-t="h_research">Research areas</h2>
+  <div class="research" id="areas"></div>
+</div></section>
+
+<section class="band" id="professor" style="background:var(--tint)"><div class="wrap">
+  <h2 data-t="h_pi">Principal investigator</h2>
+  <div class="pi">
+    <div class="card" style="background:var(--bg)">
+      <div class="name" id="piName"></div>
+      <div class="ko" id="piKo"></div>
+      <div id="piTitle"></div>
+      <p style="margin:14px 0 0"><span class="mute" data-t="email">Email</span> <a id="piMail"></a><br><span class="mute" data-t="phone">Phone</span> <span id="piPhone"></span></p>
+      <div class="pills" id="piLinks"></div>
+    </div>
+    <div>
+      <div class="cols2">
+        <div><h3 style="margin-bottom:10px" data-t="exp">Experience</h3><ul class="tl" id="exp"></ul></div>
+        <div><h3 style="margin-bottom:10px" data-t="edu">Education</h3><ul class="tl" id="edu"></ul></div>
+      </div>
+      <details><summary data-t="service">Professional service and affiliations</summary><ul class="plain" id="service"></ul></details>
+      <details><summary data-t="teach">Teaching</summary><div class="cols2" id="teach"></div></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="members"><div class="wrap">
+  <h2 data-t="h_members">Members</h2>
+  <div class="people" id="people"></div>
+  <div class="alumni">
+    <h3 style="margin-bottom:10px" data-t="alumni">Alumni</h3>
+    <ul class="tl" id="alumni"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="publications" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 data-t="h_pubs">Publications</h2>
+  <div class="stats" id="pubStats"></div>
+  <input id="q" type="search" placeholder="" aria-label="Search publications">
+  <h3 class="sub" data-t="journals">Journal articles</h3>
+  <div class="filters" id="filters" role="group" aria-label="Journal type"></div>
+  <div id="pubs"></div>
+  <h3 class="sub" data-t="review">Under review</h3>
+  <ul class="lite" id="review"></ul>
+  <h3 class="sub" data-t="books">Books &amp; working papers</h3>
+  <ul class="lite" id="books"></ul>
+  <h3 class="sub" data-t="confs">Conference presentations</h3>
+  <div class="confs"><div><h4 data-t="intl">International</h4><ul class="lite" id="iconf"></ul></div><div><h4 data-t="dom">Domestic</h4><ul class="lite" id="dconf"></ul></div></div>
+  <h3 class="sub" data-t="wip">Work in progress</h3>
+  <ul class="lite" id="wip"></ul>
+</div></section>
+
+<section class="band" id="news" style="background:var(--tint)"><div class="wrap">
+  <h2 data-t="h_news">News</h2>
+  <div class="filters" id="newsTags" role="group" aria-label="News category"></div>
+  <div class="feat" id="newsFeat"></div>
+  <ul class="news" id="newsList"></ul>
+  <button class="more" id="moreNews" type="button"></button>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h3>GENIUS Lab</h3><p id="fAddr"></p></div>
+  <div><h3 data-t="contact">Contact</h3><p id="fContact"></p></div>
+  <div><h3 data-t="join">Join us</h3><p data-t="join_text"></p></div>
+</div>
+<div class="wrap fine" id="updated"></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const get=p=>fetch(p,{cache:'no-cache'}).then(r=>r.json());
+const T={
+ en:{nav_research:'Research',nav_prof:'Professor',nav_members:'Members',nav_pubs:'Publications',nav_news:'News',nav_contact:'Contact',
+  h_research:'Research areas',h_pi:'Principal investigator',h_members:'Members',h_pubs:'Publications',h_news:'News',exp:'Experience',edu:'Education',service:'Professional service and affiliations',teach:'Teaching',alumni:'Alumni',
+  journals:'Journal articles',review:'Under review',books:'Books & working papers',confs:'Conference presentations',intl:'International',dom:'Domestic',wip:'Work in progress',email:'Email',phone:'Phone',
+  contact:'Contact',join:'Join us',join_text:'Interested in joining as a master’s, Ph.D. or undergraduate researcher? Send us an email.',
+  addr:'Department of Real Estate<br>College of Social Sciences<br>Kangwon National University',search:'Search title, author or journal',none:'No matching items.',
+  f_j:'All journals',f_intl:'International',f_dom:'Domestic (KCI)',
+  s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Conference presentations',
+  k_j:'Journal articles',k_ci:'SSCI·SCIE articles',k_m:'Graduate researchers',k_n:'News items, last 2 years',
+  all:'All',more:n=>`Show all news (${n})`,less:'Show recent only',read:'Read in Korean',
+  tags:{award:'Awards',talk:'Talks',lab:'Lab',lecture:'Lectures',media:'Media',conference:'Conferences',exchange:'Exchange'},
+  latest:'Latest'}};
+const lang='en';
+const t=k=>T[lang][k];
+const TYPES=[['j','f_j'],['intl','f_intl'],['dom','f_dom']];
+let lab,mem,pubs,news,ptype='j',showAll=false,ntag='all',mapObs;
+
+function drawMap(areas){
+  const s=$('map'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  let seed=20230901;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const leaves=[];
+  const split=(x,y,w,h,d)=>{
+    if(d>5||(w<120&&h<80)||(d>2&&rnd()<.22)){leaves.push({x,y,w,h});return}
+    if(w>h*1.2||(w>h*.8&&rnd()<.5)){const k=w*(.3+rnd()*.4);split(x,y,k,h,d+1);split(x+k,y,w-k,h,d+1)}
+    else{const k=h*(.3+rnd()*.4);split(x,y,w,k,d+1);split(x,y+k,w,h-k,d+1)}
+  };
+  split(0,0,W,H,0);
+  const narrow=W<520;
+  const big=[...leaves].map((r,i)=>({...r,i})).filter(r=>r.h>40).sort((a,b)=>Math.min(b.w,b.h*2.2)*b.h-Math.min(a.w,a.h*2.2)*a.h);
+  const pick=[];for(const r of big){if(pick.length>=areas.length)break;pick.push(r.i)}
+  const pickSet=new Map(pick.map((i,n)=>[i,n]));
+  let out='';
+  out+=`<path d="M0 ${H*.62} C ${W*.3} ${H*.5}, ${W*.55} ${H*.85}, ${W} ${H*.7}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="6 6"/>`;
+  leaves.forEach((r,i)=>{
+    const p=pickSet.get(i),g=3;
+    const fill=p===undefined?'rgba(255,255,255,.04)':(p===0?'#ff6b4a':'rgba(255,255,255,'+(.92-p*.08)+')');
+    out+=`<rect x="${(r.x+g).toFixed(1)}" y="${(r.y+g).toFixed(1)}" width="${Math.max(0,r.w-2*g).toFixed(1)}" height="${Math.max(0,r.h-2*g).toFixed(1)}" rx="2" fill="${fill}" stroke="rgba(255,255,255,.38)" stroke-width="1"/>`;
+    if(p!==undefined){
+      const full=areas[p].area,short=full.split(' ')[0];
+      const label=(!narrow&&full.length*7.6+20<r.w)?full:short;
+      if(label.length*7.6+20<r.w)out+=`<text x="${(r.x+14).toFixed(1)}" y="${(r.y+26).toFixed(1)}" fill="${p===0?'#fff':'#14205e'}">${esc(label)}</text>`;
+    }
+  });
+  s.innerHTML=out;
+}
+
+const href=p=>p.doi?'https://doi.org/'+p.doi:(p.url||'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title));
+function renderPubs(){
+  const q=$('q').value.trim().toLowerCase();
+  const hit=p=>!q||(p.title+(p.title_en||'')+p.authors+p.venue).toLowerCase().includes(q);
+  const list=pubs.filter(p=>(ptype==='j'?(p.type==='intl'||p.type==='dom'):p.type===ptype)&&hit(p));
+  const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
+  $('pubs').innerHTML=years.length?years.map(y=>`<div class="year"><b>${esc(y)}</b><div>${list.filter(p=>p.year===y).map(p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.doi?'DOI':p.url?'KCI':'Scholar')} ↗</span></div></div>`).join('')}</div></div>`).join(''):`<p class="mute">${esc(t('none'))}</p>`;
+  const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
+  lite('review','review');lite('book','books');lite('iconf','iconf');lite('dconf','dconf');lite('wip','wip');
+  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t2===ptype));
+}
+
+const koName={};
+const fmt=d=>d.replaceAll('-','.');
+const photo=(n,cls)=>{const src=n.images&&n.images[0];const k=T[lang].tags[n.tag]||'';
+  return `<div class="ph ${cls||''}" data-k="${esc(k)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('none');this.remove()">`:''}</div>`};
+const nTitle=n=>lang==='ko'?n.title:n.title_en;
+const nText=n=>lang==='ko'?(n.summary||n.body):n.text_en;
+const ppl=n=>n.people&&n.people.length?`<div class="ppl">${n.people.map(p=>`<span>${esc(lang==='ko'?p:(koName[p]||p))}</span>`).join('')}</div>`:'';
+function renderNews(){
+  const tags=['all',...new Set(news.map(n=>n.tag))];
+  $('newsTags').innerHTML=tags.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===ntag}">${esc(k==='all'?t('all'):T[lang].tags[k])}<span>${k==='all'?news.length:news.filter(n=>n.tag===k).length}</span></button>`).join('');
+  const list=news.filter(n=>ntag==='all'||n.tag===ntag);
+  const feat=list.slice(0,3),rest=list.slice(3),shown=showAll?rest:rest.slice(0,7);
+  $('newsFeat').innerHTML=feat.map(n=>`<article class="card2">${photo(n)}<div class="body"><span class="k">${esc(T[lang].tags[n.tag])} · ${esc(fmt(n.date))}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p><details><summary>${esc(t('read'))}</summary><p class="full" lang="ko" style="display:block;-webkit-line-clamp:unset">${esc(n.body)}</p></details></div></article>`).join('');
+  $('newsList').innerHTML=shown.map(n=>`<li><time datetime="${esc(n.date)}">${esc(fmt(n.date))}</time><div class="row"><div style="flex:1"><span class="k">${esc(T[lang].tags[n.tag])}</span><h3>${esc(nTitle(n))}</h3><p>${esc(nText(n))}</p><details><summary>${esc(t('read'))}</summary><p class="full" lang="ko">${esc(n.body)}</p></details>${ppl(n)}</div>${photo(n,'thumb')}</div></li>`).join('');
+  $('moreNews').hidden=rest.length<=7;
+  $('moreNews').textContent=showAll?t('less'):t('more')(list.length);
+}
+
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+  $('fAddr').innerHTML=t('addr');$('q').placeholder=t('search');
+  const L=lang==='ko'?lab.ko:lab;
+  $('tagline').textContent=lab.tagline;$('aff').textContent=L.affiliation;$('intro').textContent=L.intro;
+  $('areas').innerHTML=L.research.map(r=>`<div><h3><i></i>${esc(r.area)}</h3><ul>${r.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const pi=lab.pi,P=lang==='ko'?{...pi,...pi.ko}:pi;
+  $('piName').textContent=lang==='ko'?P.name:pi.name;$('piKo').textContent=lang==='ko'?P.sub:pi.nameKo;$('piTitle').textContent=P.title;
+  $('piMail').textContent=pi.email;$('piMail').href='mailto:'+pi.email;$('piPhone').textContent=pi.phone;
+  $('piLinks').innerHTML=pi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  $('exp').innerHTML=P.experience.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}</span></li>`).join('');
+  $('edu').innerHTML=pi.education.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></li>`).join('');
+  $('service').innerHTML=P.service.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(lang==='ko'?(k==='Graduate'?'대학원':'학부'):k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
+  const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+  $('people').innerHTML=mem.current.map((m,i)=>`<div class="person"><div class="mono" style="${i%3===1?'background:var(--coral)':''}">${esc(lang==='ko'&&m.ko?m.ko.slice(1):ini(m.name))}</div><h3>${esc(lang==='ko'&&m.ko?m.ko:m.name)}<span class="ko">${esc(lang==='ko'?(m.ko?m.name:''):m.ko)}</span></h3><div class="prog">${esc(lang==='ko'?m.program_ko:m.program)} · ${esc(m.since)} –</div><ul>${(lang==='ko'?m.interests_ko:m.interests).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('alumni').innerHTML=mem.alumni.map(a=>`<li><b>${esc(a.years)}</b><span>${esc(lang==='ko'?a.ko:a.name)}<small>${esc(lang==='ko'?a.degree_ko:a.degree)} → ${esc(lang==='ko'?a.now_ko:a.now)}</small></span></li>`).join('');
+  const jn=k=>pubs.filter(p=>k==='j'?(p.type==='intl'||p.type==='dom'):p.type===k).length;
+  $('filters').innerHTML=TYPES.map(([k,l])=>`<button type="button" data-t2="${k}">${esc(t(l))}<span>${jn(k)}</span></button>`).join('');
+  const n=k=>pubs.filter(p=>p.type===k).length,ci=pubs.filter(p=>['SSCI','SCIE'].includes(p.index)).length;
+  $('pubStats').innerHTML=[[n('intl'),`${t('s_intl')} (${t('s_ci')} ${ci})`,''],[n('dom'),t('s_dom'),''],[n('book'),t('s_book'),'minor'],[n('iconf')+n('dconf'),t('s_conf'),'minor']].map(([v,l,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  const yr=new Date().getFullYear();
+  $('kf').innerHTML=[[jn('j'),t('k_j')],[ci,t('k_ci')],[mem.current.length,t('k_m')],[news.filter(x=>+x.date.slice(0,4)>=yr-1).length,t('k_n')]].map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('fContact').innerHTML=`<a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a><br>${esc(pi.phone)}`;
+  $('updated').textContent=`© ${yr} GENIUS Lab, Kangwon National University · ${t('latest')} ${fmt(news[0]?.date??'')}`;
+  renderPubs();renderNews();drawMap(L.research);
+}
+
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ptype=b.dataset.t2;renderPubs()});
+$('newsTags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ntag=b.dataset.k;showAll=false;renderNews()});
+$('q').addEventListener('input',renderPubs);
+$('moreNews').addEventListener('click',()=>{showAll=!showAll;renderNews()});
+
+Promise.all([get('data/lab.json'),get('data/members.json'),get('data/publications.json'),get('data/news.json')])
+  .then(([a,b,c,d])=>{lab=a;mem=b;pubs=c;news=d.sort((x,y)=>y.date.localeCompare(x.date));
+    for(const m of mem.current)if(m.ko)koName[m.ko]=m.name;
+    render();mapObs=new ResizeObserver(()=>drawMap((lang==='ko'?lab.ko:lab).research));mapObs.observe($('map'))})
+  .catch(err=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px">Data load failed: '+esc(err.message)+'</p>')});
+}
+</script>
+</body>
+</html>

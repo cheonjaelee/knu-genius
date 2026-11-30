@@ -1,0 +1,101 @@
+{
+  "current": [
+    {
+      "name": "Youngho Hong",
+      "ko": "홍영호",
+      "program": "Ph.D. course",
+      "since": "2025",
+      "interests": [
+        "ESG and carbon regulation in the real estate market",
+        "Wellness real estate"
+      ],
+      "program_ko": "박사과정",
+      "interests_ko": [
+        "부동산 시장의 ESG와 탄소 규제",
+        "웰니스 부동산"
+      ]
+    },
+    {
+      "name": "Jintae Jeong",
+      "ko": "정진태",
+      "program": "Ph.D. course",
+      "since": "2025",
+      "interests": [
+        "Conflict management between national and regional spatial policy",
+        "Land value capture"
+      ],
+      "program_ko": "박사과정",
+      "interests_ko": [
+        "국가 공간정책과 지역 정책 간 갈등 관리",
+        "개발이익 환수"
+      ]
+    },
+    {
+      "name": "Doohoe Kim",
+      "ko": "김두회",
+      "program": "Ph.D. course",
+      "since": "2026",
+      "interests": [
+        "Military-urban nexus",
+        "Urban military geographies"
+      ],
+      "program_ko": "박사과정",
+      "interests_ko": [
+        "군사-도시 넥서스",
+        "도시 군사지리"
+      ]
+    },
+    {
+      "name": "Moonki Jung",
+      "ko": "정문기",
+      "program": "Ph.D. course",
+      "since": "2026",
+      "interests": [
+        "Geospatial information",
+        "Digital transformation in land administration"
+      ],
+      "program_ko": "박사과정",
+      "interests_ko": [
+        "공간정보",
+        "토지행정의 디지털 전환"
+      ]
+    },
+    {
+      "name": "Seojeong Kim",
+      "ko": "김서정",
+      "program": "Combined B.A.–M.A.",
+      "since": "2025",
+      "interests": [
+        "Right to housing",
+        "Youth housing",
+        "Localizing the SDGs"
+      ],
+      "program_ko": "학·석사연계과정",
+      "interests_ko": [
+        "주거권",
+        "청년 주거",
+        "SDGs 지역화"
+      ]
+    }
+  ],
+  "alumni": [
+    {
+      "name": "Moonki Jung",
+      "ko": "정문기",
+      "degree": "M.A., Graduate School of Information Science & Public Administration",
+      "years": "2024 – 2026",
+      "now": "Ph.D. course, GENIUS Lab",
+      "degree_ko": "정보과학·행정대학원 석사",
+      "now_ko": "GENIUS Lab 박사과정"
+    },
+    {
+      "name": "Doohoe Kim",
+      "ko": "김두회",
+      "degree": "M.A., Graduate School of Information Science & Public Administration",
+      "years": "2024 – 2026",
+      "now": "Ph.D. course, GENIUS Lab",
+      "degree_ko": "정보과학·행정대학원 석사",
+      "now_ko": "GENIUS Lab 박사과정"
+    }
+  ]
+}
