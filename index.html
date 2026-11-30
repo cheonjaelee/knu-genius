@@ -71,11 +71,12 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .person{border:1px solid var(--line);border-radius:10px;padding:20px}
 .mono{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 19px "IBM Plex Sans KR",sans-serif;color:#fff;background:var(--blue);margin-bottom:14px}
-.person h3{font-size:18px}
+.person h3{font-size:18px;line-height:1.3}
 .person .ko{color:var(--mute);font-weight:400;margin-left:6px}
-.person .prog{font-size:14px;color:var(--link);margin:4px 0 10px;font-weight:500}
-.person .aff2{font-size:14px;color:var(--mute);margin:-6px 0 10px;line-height:1.4}
-.person ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.person .prog{font-size:14px;line-height:1.45;color:var(--link);margin:6px 0 0;font-weight:500}
+.person .aff2{font-size:14px;line-height:1.45;color:var(--mute);margin:2px 0 0;min-height:2.9em}
+.person ul{margin:14px 0 0;padding:14px 0 0 18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;line-height:1.5}
+.person li+li{margin-top:6px}
 .alumni{margin-top:28px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .filters button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -346,7 +347,7 @@ function render(){
   $('service').innerHTML=(pi.service_groups||[{group:'',items:P.service}]).map(g=>`${g.group?`<li class="sg">${esc(g.group)}</li>`:''}${g.items.map(x=>`<li>${esc(x)}</li>`).join('')}`).join('');
   $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(lang==='ko'?(k==='Graduate'?'대학원':'학부'):k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
   const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
-  $('people').innerHTML=mem.current.map((m,i)=>`<div class="person"><div class="mono" style="background:${/Ph\.D/.test(m.program)?'var(--blue)':/B\.A\.?–M\.A/.test(m.program)?'var(--coral)':'#0f8b8d'}">${esc(lang==='ko'&&m.ko?m.ko.slice(1):ini(m.name))}</div><h3>${esc(lang==='ko'&&m.ko?m.ko:m.name)}<span class="ko">${esc(lang==='ko'?(m.ko?m.name:''):m.ko)}</span></h3><div class="prog">${esc(lang==='ko'?m.program_ko:m.program)} · ${esc(m.since)} –</div>${m.affiliation?`<div class="aff2">${esc(m.affiliation)}</div>`:''}<ul>${(lang==='ko'?m.interests_ko:m.interests).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('people').innerHTML=mem.current.map((m,i)=>`<div class="person"><div class="mono" style="background:${/Ph\.D/.test(m.program)?'var(--blue)':/B\.A\.?–M\.A/.test(m.program)?'var(--coral)':'#0f8b8d'}">${esc(lang==='ko'&&m.ko?m.ko.slice(1):ini(m.name))}</div><h3>${esc(lang==='ko'&&m.ko?m.ko:m.name)}<span class="ko">${esc(lang==='ko'?(m.ko?m.name:''):m.ko)}</span></h3><div class="prog">${esc(lang==='ko'?m.program_ko:m.program)} · ${esc(m.since)} –</div><div class="aff2">${esc(m.affiliation||'')}</div><ul>${(lang==='ko'?m.interests_ko:m.interests).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   $('alumni').innerHTML=mem.alumni.map(a=>`<li><b>${esc(a.years)}</b><span>${esc(lang==='ko'?a.ko:a.name)}<small>${esc(lang==='ko'?a.degree_ko:a.degree)} → ${esc(lang==='ko'?a.now_ko:a.now)}</small></span></li>`).join('');
   const jn=k=>pubs.filter(p=>k==='j'?(p.type==='intl'||p.type==='dom'):p.type===k).length;
   $('filters').innerHTML=TYPES.map(([k,l])=>`<button type="button" data-t2="${k}">${esc(t(l))}<span>${jn(k)}</span></button>`).join('');
