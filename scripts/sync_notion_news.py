@@ -7,11 +7,13 @@ Photos are downloaded into images/news/ because Notion file links expire.
 
 Needs the NOTION_TOKEN secret (a Notion integration that has access to the table).
 """
+import hashlib
 import io
 import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 from PIL import Image
@@ -67,7 +69,12 @@ def to_item(page) -> dict | None:
     for n, f in enumerate((p.get("Photos") or {}).get("files", []), 1):
         src = (f.get("file") or f.get("external") or {}).get("url")
         if src:
-            name = f"images/news/notion-{pid[:8]}-{n}.jpg"
+            # Full page id: every page in one workspace starts with the same
+            # 8 characters, so a short prefix made different rows overwrite
+            # each other's photos. The file key changes when the photo itself
+            # is replaced in Notion, so a new photo is downloaded again.
+            key = hashlib.sha1(urlsplit(src).path.encode()).hexdigest()[:8]
+            name = f"images/news/notion-{pid}-{n}-{key}.jpg"
             save_photo(src, name)
             images.append(name)
     summary = text(p.get("Summary (KO)"))
@@ -95,6 +102,12 @@ def main() -> int:
     from_notion = [i for i in (to_item(pg) for pg in rows()) if i]
     kept = [n for n in news if not n.get("notion_id")]
     merged = sorted(kept + from_notion, key=lambda n: n["date"], reverse=True)
+    # Remove Notion photos that no news item uses any more.
+    used = {img for n in merged for img in n.get("images", [])}
+    for f in (ROOT / "images/news").glob("notion-*.jpg"):
+        if f"images/news/{f.name}" not in used:
+            f.unlink()
+            print("removed unused photo:", f.name)
     if merged == news:
         print("no change")
         return 0
