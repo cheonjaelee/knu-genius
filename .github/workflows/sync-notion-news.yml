@@ -1,9 +1,10 @@
 name: Sync news from Notion
 
-# Every day 06:41 KST, and any time from the Actions tab ("Run workflow").
+# Every day 06:41, 12:41 and 18:41 KST (three times, because GitHub
+# often delays or skips scheduled runs), and any time from the Actions tab ("Run workflow").
 on:
   schedule:
-    - cron: "41 21 * * *"
+    - cron: "41 21,3,9 * * *"
   workflow_dispatch:
 
 permissions:
