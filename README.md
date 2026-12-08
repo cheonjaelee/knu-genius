@@ -10,7 +10,7 @@ Kangwon National University, Department of Real Estate — GENIUS Lab 홈페이�
 
 | 파일 | 내용 |
 |---|---|
-| `data/lab.json` | 연구실 소개, 연구분야, 교수 정보(경력·학력·대외활동·강의, 교수법 소개 `teaching_approach`) |
+| `data/lab.json` | 연구실 소개, 연구분야, 교수 정보(경력·학력·대외활동·강의) |
 | `data/members.json` | 구성원, 졸업생 |
 | `data/publications.json` | 논문·저서·학술대회 발표·심사 중·진행 중 연구 |
 | `data/news.json` | 소식 (영문 요약 + 한글 원문 + 사진) |

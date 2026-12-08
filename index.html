@@ -144,16 +144,12 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .news h3{font-size:17px;margin:2px 0 4px}
 .news p{margin:0;color:var(--mute);font-size:15px}
 .more{font:inherit;min-height:44px;margin-top:16px;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-.approach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
-.approach .card h3{margin-bottom:8px}
-.approach .card p{margin:0;font-size:15px}
-.approach .card a{display:inline-block;margin-top:10px;font-size:14px;font-weight:500}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
 .svc h4{margin:20px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
 .svc .plain{font-size:15px}
 .svc details summary{font-size:14px;font-weight:500;color:var(--link);padding:6px 0}
 .lead{margin:-8px 0 24px;color:var(--mute);max-width:62ch}
-@media(max-width:700px){.approach,.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--blue);color:#fff}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer a{color:#fff}
@@ -249,7 +245,6 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
   <p class="lead">How the lab’s research reaches classrooms, local government and the wider public.</p>
   <div class="stats" id="outStats"></div>
   <h3 class="sub" data-t="teach">Teaching</h3>
-  <div class="approach" id="approach"></div>
   <div class="cols2" id="teach"></div>
   <h3 class="sub">Invited talks &amp; seminars</h3>
   <ul class="lite" id="talks"></ul>
@@ -346,7 +341,6 @@ function renderOutreach(){
   const gov=(pi.service_groups||[]).find(g=>/Government/.test(g.group));
   const roles=pubs.filter(p=>p.type==='disc').length;
   $('outStats').innerHTML=[[courses,'Courses taught'],[tk.length,'Invited talks & seminars'],[gov?gov.items.length:0,'Government & public committees'],[roles,'Discussant & session roles','minor']].map(([v,l,c])=>`<div class="${c||''}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
-  $('approach').innerHTML=(pi.teaching_approach||[]).map(a=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.link?`<a href="${esc(a.link.url)}" target="_blank" rel="noopener">${esc(a.link.label)} ↗</a>`:''}</div>`).join('');
   $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
   const shown=talksAll?tk:tk.slice(0,6);
   $('talks').innerHTML=shown.length?shown.map(p=>`<li><b>${esc(p.year)}</b><span>${esc(p.title)}<small>${esc(p.venue)}</small></span></li>`).join(''):'<li class="mute">—</li>';
