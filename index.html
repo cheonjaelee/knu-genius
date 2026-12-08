@@ -144,6 +144,16 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .news h3{font-size:17px;margin:2px 0 4px}
 .news p{margin:0;color:var(--mute);font-size:15px}
 .more{font:inherit;min-height:44px;margin-top:16px;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.approach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.approach .card h3{margin-bottom:8px}
+.approach .card p{margin:0;font-size:15px}
+.approach .card a{display:inline-block;margin-top:10px;font-size:14px;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.svc h4{margin:20px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+.svc .plain{font-size:15px}
+.svc details summary{font-size:14px;font-weight:500;color:var(--link);padding:6px 0}
+.lead{margin:-8px 0 24px;color:var(--mute);max-width:62ch}
+@media(max-width:700px){.approach,.svc{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--blue);color:#fff}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer a{color:#fff}
@@ -160,7 +170,7 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
 <nav><div class="wrap">
   <a class="brand" href="#top"><i></i>GENIUS Lab</a>
   <div class="links">
-    <a href="#research" data-t="nav_research">Research</a><a href="#professor" data-t="nav_prof">Professor</a><a href="#members" data-t="nav_members">Members</a><a href="#publications" data-t="nav_pubs">Publications</a><a href="#news" data-t="nav_news">News</a><a href="#contact" data-t="nav_contact">Contact</a>
+    <a href="#research" data-t="nav_research">Research</a><a href="#professor" data-t="nav_prof">Professor</a><a href="#members" data-t="nav_members">Members</a><a href="#publications" data-t="nav_pubs">Publications</a><a href="#outreach" data-t="nav_out">Teaching &amp; Outreach</a><a href="#news" data-t="nav_news">News</a><a href="#contact" data-t="nav_contact">Contact</a>
   </div>
 </div></nav>
 
@@ -202,8 +212,7 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
         <div><h3 style="margin-bottom:10px" data-t="exp">Experience</h3><ul class="tl" id="exp"></ul></div>
         <div><h3 style="margin-bottom:10px" data-t="edu">Education</h3><ul class="tl" id="edu"></ul></div>
       </div>
-      <details><summary data-t="service">Professional service and affiliations</summary><ul class="plain" id="service"></ul></details>
-      <details><summary data-t="teach">Teaching</summary><div class="cols2" id="teach"></div></details>
+      <p class="mute" style="margin:0;font-size:15px">Teaching, invited talks and service are listed under <a href="#outreach">Teaching &amp; Outreach</a>.</p>
     </div>
   </div>
 </div></section>
@@ -228,12 +237,25 @@ footer p{margin:0;color:#e6eaff;font-size:15px}
   <ul class="lite" id="review"></ul>
   <h3 class="sub" data-t="books">Books &amp; working papers</h3>
   <ul class="lite" id="books"></ul>
-  <h3 class="sub">Talks &amp; presentations</h3>
+  <h3 class="sub">Conference presentations</h3>
   <h4 class="sub2">Conference papers</h4><ul class="lite" id="confs"></ul>
-  <h4 class="sub2">Invited talks &amp; seminars</h4><ul class="lite" id="talks"></ul>
   <h4 class="sub2">Discussant &amp; session chair</h4><ul class="lite" id="discs"></ul>
   <h3 class="sub" data-t="wip">Work in progress</h3>
   <ul class="lite" id="wip"></ul>
+</div></section>
+
+<section class="band" id="outreach" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 data-t="h_out">Teaching &amp; Outreach</h2>
+  <p class="lead">How the lab’s research reaches classrooms, local government and the wider public.</p>
+  <div class="stats" id="outStats"></div>
+  <h3 class="sub" data-t="teach">Teaching</h3>
+  <div class="approach" id="approach"></div>
+  <div class="cols2" id="teach"></div>
+  <h3 class="sub">Invited talks &amp; seminars</h3>
+  <ul class="lite" id="talks"></ul>
+  <button class="more" id="moreTalks" type="button"></button>
+  <h3 class="sub" data-t="service">Service</h3>
+  <div class="svc" id="service"></div>
 </div></section>
 
 <section class="band" id="news" style="background:var(--tint)"><div class="wrap">
@@ -258,14 +280,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const get=p=>fetch(p,{cache:'no-cache'}).then(r=>r.json());
 const T={
- en:{nav_research:'Research',nav_prof:'Professor',nav_members:'Members',nav_pubs:'Publications',nav_news:'News',nav_contact:'Contact',
-  h_research:'Research areas',h_pi:'Principal investigator',h_members:'Members',h_pubs:'Publications',h_news:'News',exp:'Experience',edu:'Education',service:'Professional service and affiliations',teach:'Teaching',alumni:'Alumni',
+ en:{nav_research:'Research',nav_prof:'Professor',nav_members:'Members',nav_pubs:'Publications',nav_news:'News',nav_out:'Teaching & Outreach',h_out:'Teaching & Outreach',nav_contact:'Contact',
+  h_research:'Research areas',h_pi:'Principal investigator',h_members:'Members',h_pubs:'Publications',h_news:'News',exp:'Experience',edu:'Education',service:'Service',teach:'Teaching',alumni:'Alumni',
   journals:'Journal articles',review:'Under review',books:'Books & working papers',confs:'Conference presentations',intl:'International',dom:'Domestic',wip:'Work in progress',email:'Email',phone:'Phone',
   contact:'Contact',join:'Join us',join_text:'Interested in joining as a master’s, Ph.D. or undergraduate researcher? Send us an email.',
   addr:'Room 315, College of Social Sciences<br>Department of Real Estate, Kangwon National University<br>1 Kangwondaehak-gil, Chuncheon-si<br>Gangwon-do 24341, Republic of Korea',search:'Search title, author or journal',none:'No matching items.',
   f_j:'All journals',f_intl:'International',f_dom:'Domestic (KCI)',
-  s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Talks & presentations',
-  k_j:'Journal articles',k_ci:'SSCI·SCIE articles',k_m:'Graduate researchers',k_n:'News items, last 2 years',
+  s_intl:'International journal articles',s_ci:'SSCI/SCIE',s_dom:'KCI journal articles',s_book:'Books & working papers',s_conf:'Conference presentations',
+  k_j:'Journal articles',k_ci:'SSCI·SCIE articles',k_m:'Graduate researchers',k_t:'Invited talks',
   all:'All',more:n=>`Show all news (${n})`,less:'Show recent only',read:'Read in Korean',
   tags:{award:'Awards',talk:'Talks',lab:'Lab',lecture:'Lectures',media:'Media',conference:'Conferences',exchange:'Exchange'},
   latest:'Latest'}};
@@ -275,7 +297,7 @@ const hl=a=>{const i=a.lastIndexOf(' ');return esc(a.slice(0,i+1))+'<span class=
 const lang='en';
 const t=k=>T[lang][k];
 const TYPES=[['j','f_j'],['intl','f_intl'],['dom','f_dom']];
-let lab,mem,pubs,news,ptype='j',showAll=false,ntag='all',mapObs;
+let lab,mem,pubs,news,ptype='j',showAll=false,ntag='all',mapObs,talksAll=false;
 
 function drawMap(areas){
   const s=$('map'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -314,8 +336,24 @@ function renderPubs(){
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
   $('pubs').innerHTML=years.length?years.map(y=>`<div class="year"><b>${esc(y)}</b><div>${list.filter(p=>p.year===y).map(p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`).join('')}</div></div>`).join(''):`<p class="mute">${esc(t('none'))}</p>`;
   const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
-  lite('review','review');lite('book','books');const grp=(types,id)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));$(id).innerHTML=l.length?l.map(p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class="chip ${io?'':'k'}">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`}).join(''):'<li class="mute">—</li>'};grp(['iconf','dconf'],'confs');grp(['talk'],'talks');grp(['disc'],'discs');lite('wip','wip');
+  lite('review','review');lite('book','books');const grp=(types,id)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));$(id).innerHTML=l.length?l.map(p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class="chip ${io?'':'k'}">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`}).join(''):'<li class="mute">—</li>'};grp(['iconf','dconf'],'confs');grp(['disc'],'discs');lite('wip','wip');
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t2===ptype));
+}
+
+function renderOutreach(){
+  const pi=lab.pi,tk=pubs.filter(p=>p.type==='talk').sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));
+  const courses=new Set(Object.values(pi.teaching).flat()).size;
+  const gov=(pi.service_groups||[]).find(g=>/Government/.test(g.group));
+  const roles=pubs.filter(p=>p.type==='disc').length;
+  $('outStats').innerHTML=[[courses,'Courses taught'],[tk.length,'Invited talks & seminars'],[gov?gov.items.length:0,'Government & public committees'],[roles,'Discussant & session roles','minor']].map(([v,l,c])=>`<div class="${c||''}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('approach').innerHTML=(pi.teaching_approach||[]).map(a=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.link?`<a href="${esc(a.link.url)}" target="_blank" rel="noopener">${esc(a.link.label)} ↗</a>`:''}</div>`).join('');
+  $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
+  const shown=talksAll?tk:tk.slice(0,6);
+  $('talks').innerHTML=shown.length?shown.map(p=>`<li><b>${esc(p.year)}</b><span>${esc(p.title)}<small>${esc(p.venue)}</small></span></li>`).join(''):'<li class="mute">—</li>';
+  $('moreTalks').hidden=tk.length<=6;
+  $('moreTalks').textContent=talksAll?'Show recent only':`Show all talks (${tk.length})`;
+  const N=5;
+  $('service').innerHTML=(pi.service_groups||[{group:'',items:pi.service}]).map(g=>`<div>${g.group?`<h4>${esc(g.group)}</h4>`:''}<ul class="plain">${g.items.slice(0,N).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${g.items.length>N?`<details><summary>${g.items.length-N} more</summary><ul class="plain">${g.items.slice(N).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`).join('');
 }
 
 const koName={};
@@ -349,26 +387,25 @@ function render(){
   $('piLinks').innerHTML=pi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   $('exp').innerHTML=P.experience.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}</span></li>`).join('');
   $('edu').innerHTML=pi.education.map(e=>`<li><b>${esc(e.when)}</b><span>${esc(e.what)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></li>`).join('');
-  $('service').innerHTML=(pi.service_groups||[{group:'',items:P.service}]).map(g=>`${g.group?`<li class="sg">${esc(g.group)}</li>`:''}${g.items.map(x=>`<li>${esc(x)}</li>`).join('')}`).join('');
-  $('teach').innerHTML=Object.entries(pi.teaching).map(([k,v])=>`<div><b>${esc(lang==='ko'?(k==='Graduate'?'대학원':'학부'):k)}</b><ul class="plain">${v.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
   const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
   $('people').innerHTML=mem.current.map((m,i)=>`<div class="person"><div class="mono" style="background:${/Ph\.D/.test(m.program)?'var(--blue)':/B\.A\.?–M\.A/.test(m.program)?'var(--coral)':'#0f8b8d'}">${esc(lang==='ko'&&m.ko?m.ko.slice(1):ini(m.name))}</div><h3>${esc(lang==='ko'&&m.ko?m.ko:m.name)}<span class="ko">${esc(lang==='ko'?(m.ko?m.name:''):m.ko)}</span></h3><div class="prog">${esc(lang==='ko'?m.program_ko:m.program)} · ${esc(m.since)} –</div><div class="aff2">${esc(m.affiliation||'')}</div><ul>${(lang==='ko'?m.interests_ko:m.interests).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   $('alumni').innerHTML=mem.alumni.map(a=>`<li><b>${esc(a.years)}</b><span>${esc(lang==='ko'?a.ko:a.name)}<small>${esc(lang==='ko'?a.degree_ko:a.degree)} → ${esc(lang==='ko'?a.now_ko:a.now)}</small></span></li>`).join('');
   const jn=k=>pubs.filter(p=>k==='j'?(p.type==='intl'||p.type==='dom'):p.type===k).length;
   $('filters').innerHTML=TYPES.map(([k,l])=>`<button type="button" data-t2="${k}">${esc(t(l))}<span>${jn(k)}</span></button>`).join('');
   const n=k=>pubs.filter(p=>p.type===k).length,ci=pubs.filter(p=>['SSCI','SCIE'].includes(p.index)).length;
-  $('pubStats').innerHTML=[[n('intl'),`${t('s_intl')} (${t('s_ci')} ${ci})`,''],[n('dom'),t('s_dom'),''],[n('book'),t('s_book'),'minor'],[n('iconf')+n('dconf')+n('talk'),t('s_conf'),'minor']].map(([v,l,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('pubStats').innerHTML=[[n('intl'),`${t('s_intl')} (${t('s_ci')} ${ci})`,''],[n('dom'),t('s_dom'),''],[n('book'),t('s_book'),'minor'],[n('iconf')+n('dconf'),t('s_conf'),'minor']].map(([v,l,c])=>`<div class="${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
   const yr=new Date().getFullYear();
-  $('kf').innerHTML=[[jn('j'),t('k_j')],[ci,t('k_ci')],[mem.current.length,t('k_m')],[news.filter(x=>+x.date.slice(0,4)>=yr-1).length,t('k_n')]].map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  $('kf').innerHTML=[[jn('j'),t('k_j')],[ci,t('k_ci')],[n('talk'),t('k_t')],[mem.current.length,t('k_m')]].map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('');
   $('fContact').innerHTML=`<a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a><br>${esc(pi.phone)}`;
   $('updated').textContent=`© ${yr} GENIUS Lab, Kangwon National University · ${t('latest')} ${fmt(news[0]?.date??'')}`;
-  renderPubs();renderNews();drawMap(L.research);
+  renderPubs();renderOutreach();renderNews();drawMap(L.research);
 }
 
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ptype=b.dataset.t2;renderPubs()});
 $('newsTags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ntag=b.dataset.k;showAll=false;renderNews()});
 $('q').addEventListener('input',renderPubs);
 $('moreNews').addEventListener('click',()=>{showAll=!showAll;renderNews()});
+$('moreTalks').addEventListener('click',()=>{talksAll=!talksAll;renderOutreach()});
 
 Promise.all([get('data/lab.json'),get('data/members.json'),get('data/publications.json'),get('data/news.json')])
   .then(([a,b,c,d])=>{lab=a;mem=b;pubs=c;news=d.sort((x,y)=>y.date.localeCompare(x.date));
