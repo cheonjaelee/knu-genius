@@ -22,7 +22,7 @@ jobs:
       - run: python scripts/sync_notion_news.py
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-      # Talks, conference presentations and discussant roles (Notion table "GENIUS Lab Talks").
+      # Talks, conference presentations and discussant roles (Notion table "발표·원고·공모전", rows with 홈페이지 게시 checked).
       # If this step fails (e.g. the integration has no access), the news sync still goes through.
       - run: python scripts/sync_notion_talks.py
         continue-on-error: true
