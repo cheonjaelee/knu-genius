@@ -37,7 +37,9 @@ Kangwon National University, Department of Real Estate — GENIUS Lab 홈페이�
 ```
 
 `type`: `intl` 국제 학술지, `dom` 국내 학술지, `book` 저서·워킹페이퍼, `iconf`/`dconf` 국제·국내 발표, `review` 심사 중, `wip` 진행 중
-심사 중 논문이 게재되면 `type`을 `intl`/`dom`으로 바꾸고 `year`, `venue`, `doi` 입력
+
+`review`·`wip`은 직접 고치지 않음: Genius Lab 노션 **연구·논문** 표에서 `홈페이지 게시`에 체크한 행을 하루 세 번 가져옴. `단계`가 투고·심사 중/수정 중이면 Under review, 게재 확정이면 Journal articles에 실릴 때까지 Under review에 (accepted)로 표시, 초고 작성/교수 검토면 Work in progress. 저자는 `저자 표기` 열에 홈페이지에 보일 그대로 입력
+게재된 논문은 ORCID 자동 업데이트(Pull request)로 Journal articles에 추가되고, 그때 Under review에서 자동으로 빠짐
 
 ## 자동화 (Actions 탭)
 

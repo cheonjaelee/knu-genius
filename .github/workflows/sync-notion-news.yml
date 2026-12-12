@@ -1,4 +1,4 @@
-name: Sync news and talks from Notion
+name: Sync news, talks and papers from Notion
 
 # Every day 06:41, 12:41 and 18:41 KST (three times, because GitHub
 # often delays or skips scheduled runs), and any time from the Actions tab ("Run workflow").
@@ -28,10 +28,15 @@ jobs:
         continue-on-error: true
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      # Under review and Work in progress (Notion table "연구·논문", rows with 홈페이지 게시 checked).
+      - run: python scripts/sync_notion_papers.py
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/news.json data/publications.json images/news
-          git diff --cached --quiet || git commit -m "Sync news and talks from Notion"
+          git diff --cached --quiet || git commit -m "Sync news, talks and papers from Notion"
           git push
