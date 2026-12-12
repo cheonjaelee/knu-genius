@@ -116,6 +116,12 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .sub2{font-size:15px;font-weight:600;color:var(--mute);margin:20px 0 6px}
 .lite li.ny{grid-template-columns:minmax(0,1fr)}
 .lite small{display:block;color:var(--mute);font-size:13px}
+.lite li.oldy{align-items:baseline}
+.lite li.oldy summary{cursor:pointer;color:var(--mute)}
+.lite li.oldy summary:hover{color:var(--ink)}
+.lite li.oldy .lite{margin-top:6px}
+.lite li.oldy .lite li{grid-template-columns:minmax(0,1fr)}
+.lite li.oldy .lite li>b{display:none}
 .confs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .confs h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:600}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.confs{grid-template-columns:minmax(0,1fr)}}
@@ -335,14 +341,19 @@ function renderPubs(){
   const list=pubs.filter(p=>(ptype==='j'?(p.type==='intl'||p.type==='dom'):p.type===ptype)&&hit(p));
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
   const one=p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`;
-  const OLD=2018;
+  const OLD=2024;
   $('pubs').innerHTML=years.length?years.map(y=>{const l=list.filter(p=>p.year===y),body=l.map(one).join('');
     if(!y||y>=OLD)return `<div class="year"><b>${esc(y)}</b><div>${body}</div></div>`;
     const idx=[...new Set(l.map(p=>p.index).filter(Boolean))].join(', ');
     return `<div class="year old"><b>${esc(y)}</b><details${q?' open':''}><summary>${l.length} ${l.length>1?'articles':'article'}${idx?`<span class="mute"> (${esc(idx)})</span>`:''}</summary><div class="oldlist">${body}</div></details></div>`;
   }).join(''):`<p class="mute">${esc(t('none'))}</p>`;
   const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
-  lite('review','review');lite('book','books');const grp=(types,id)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));$(id).innerHTML=l.length?l.map(p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class="chip ${io?'':'k'}">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`}).join(''):'<li class="mute">—</li>'};grp(['iconf','dconf'],'confs');grp(['disc'],'discs');lite('wip','wip');
+  lite('review','review');lite('book','books');const grp=(types,id,unit)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));
+    const row=p=>{const io=p.type==='iconf'||p.intl;return `<li><b>${esc(p.year)}</b><span>${esc(p.title)}<span class="chip ${io?'':'k'}">${io?'International':'Domestic'}</span><small>${p.authors?esc(p.authors)+' · ':''}${esc(p.venue)}</small></span></li>`};
+    const recent=l.filter(p=>!p.year||p.year>=OLD_TALK),old=l.filter(p=>p.year&&p.year<OLD_TALK),oy=[...new Set(old.map(p=>p.year))];
+    const folded=oy.map(y=>{const g=old.filter(p=>p.year===y),ni=g.filter(p=>p.type==='iconf'||p.intl).length;return `<li class="oldy"><b>${esc(y)}</b><details${q?' open':''}><summary>${g.length} ${g.length>1?unit+'s':unit}${ni?`<span class="mute"> (${ni} international)</span>`:''}</summary><ul class="lite">${g.map(row).join('')}</ul></details></li>`}).join('');
+    $(id).innerHTML=l.length?recent.map(row).join('')+folded:'<li class="mute">—</li>'};
+  const OLD_TALK=2025;grp(['iconf','dconf'],'confs','presentation');grp(['disc'],'discs','role');lite('wip','wip');
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t2===ptype));
 }
 
