@@ -20,70 +20,6 @@
 "doi": "10.22640/lxsiri.2026.56.1.108"
 },
 {
-"type": "review",
-"year": null,
-"authors": "정진태, 이천재",
-"title": "지역 균형발전 문제는 왜 입법에서 사라지는가? 확장 다중흐름모형(AMSF)으로 본 균형발전 의안의 문제 진술과 제도화",
-"venue": "한국지역개발학회지",
-"index": ""
-},
-{
-"type": "review",
-"year": null,
-"authors": "신호수, 정진태, 이천재",
-"title": "경험재적 부동산 정보의 구조화와 전달: 대학가 원룸 대상 거주자 참여형 정보 플랫폼 설계와 적용",
-"venue": "주택연구",
-"index": ""
-},
-{
-"type": "review",
-"year": null,
-"authors": "이천재",
-"title": "웰니스 부동산 개념의 변별성에 관한 비판적 고찰: 개념 형성론에 기초한 인접 개념과의 비교",
-"venue": "부동산산업연구",
-"index": ""
-},
-{
-"type": "review",
-"year": null,
-"authors": "Lee, C., & Lee, B.",
-"title": "The plan without the command? Glocalizing Korea's national territorial development model",
-"venue": "Cities",
-"index": ""
-},
-{
-"type": "review",
-"year": null,
-"authors": "정진태, 이천재",
-"title": "균형발전 연구는 어디에서 생산되는가",
-"venue": "국토연구",
-"index": ""
-},
-{
-"type": "wip",
-"year": null,
-"authors": "김두회, 홍영호, 이천재",
-"title": "체제전환기 평양 군사부지의 공공주도 전환과 개발이익 환원 법제",
-"venue": "",
-"index": ""
-},
-{
-"type": "wip",
-"year": null,
-"authors": "정진태, 이천재",
-"title": "남북교류 재개에 대비한 평화경제특구 활성화 방안: 기존 특구의 실패 경험과 학습",
-"venue": "",
-"index": ""
-},
-{
-"type": "wip",
-"year": null,
-"authors": "Lee, C., & Lee, B.",
-"title": "Assessing glocalization potential of Korea's national territorial development model: An Importance-Performance Analysis",
-"venue": "",
-"index": ""
-},
-{
 "type": "dom",
 "year": 2026,
 "authors": "김두회, 이천재",
@@ -729,5 +665,77 @@
 "venue": "8th International Cadastral Symposium, Sapporo, pp. 47–66",
 "index": "",
 "notion_id": "430743245261819ba1abc1730cf08bc5"
+},
+{
+"type": "review",
+"year": null,
+"authors": "정진태, 이천재",
+"title": "균형발전 연구는 어디에서 생산되는가: 연구량, 상대적 집중도, 내용의 지역 간 비교",
+"venue": "국토연구",
+"index": "KCI",
+"notion_id": "40174324526180a38725c79f2c157a4a"
+},
+{
+"type": "review",
+"year": null,
+"authors": "정진태, 이천재",
+"title": "지역 균형발전 문제는 왜 입법에서 사라지는가? 확장 다중흐름모형(AMSF)으로 본 균형발전 의안의 문제 진술과 제도화",
+"venue": "한국지역개발학회지 (accepted)",
+"index": "KCI",
+"notion_id": "1c474324526181109addd77def3cb6b8"
+},
+{
+"type": "review",
+"year": null,
+"authors": "신호수, 정진태, 이천재",
+"title": "경험재적 부동산 정보의 구조화와 전달: 대학가 원룸 대상 거주자 참여형 정보 플랫폼 설계와 적용",
+"venue": "주택연구",
+"index": "KCI",
+"notion_id": "3bb7432452618017af70e44ab67247da"
+},
+{
+"type": "review",
+"year": null,
+"authors": "이천재",
+"title": "웰니스 부동산 개념의 변별성에 관한 비판적 고찰: 개념 형성론에 기초한 인접 개념과의 비교",
+"venue": "부동산산업연구",
+"index": "KCI",
+"notion_id": "3c774324526180b7b380c09478fb3e85"
+},
+{
+"type": "review",
+"year": null,
+"authors": "Lee, C., & Lee, B.",
+"title": "The plan without the command? Glocalizing Korea's national territorial development model",
+"venue": "Cities",
+"index": "SSCI",
+"notion_id": "3277432452618023a2dfe8a4cabf9ac5"
+},
+{
+"type": "wip",
+"year": null,
+"authors": "김두회, 홍영호, 이천재",
+"title": "체제전환기 평양 군사부지의 공공주도 전환과 개발이익 환원 법제",
+"venue": "",
+"index": "KCI",
+"notion_id": "41574324526180eeb08efed49b11ca38"
+},
+{
+"type": "wip",
+"year": null,
+"authors": "정진태, 이천재",
+"title": "남북교류 재개에 대비한 평화경제특구 활성화 방안: 기존 특구의 실패 경험과 학습",
+"venue": "",
+"index": "KCI",
+"notion_id": "40974324526180fb8676d1c3bf328266"
+},
+{
+"type": "wip",
+"year": null,
+"authors": "Lee, C., & Lee, B.",
+"title": "Assessing glocalization potential of Korea's national territorial development model: An Importance-Performance Analysis",
+"venue": "",
+"index": "SSCI",
+"notion_id": "43074324526181e3b821c631d352f6b3"
 }
 ]
