@@ -95,6 +95,9 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0}
 .year.old summary{cursor:pointer;min-height:28px;color:var(--mute);font-size:15px;list-style-position:inside}
 .year.old summary:hover{color:var(--ink)}
 .year.old .oldlist{padding-top:10px}
+.year details summary{cursor:pointer;color:var(--mute);font-size:15px;padding-bottom:12px}
+.year details summary:hover{color:var(--ink)}
+.year details .oldlist{padding-top:4px}
 .pub .t{font-weight:600}
 .pub .ko{font-size:14px;color:var(--mute);margin:1px 0 2px}
 .pub .a{color:var(--mute);font-size:15px}
@@ -341,11 +344,13 @@ function renderPubs(){
   const list=pubs.filter(p=>(ptype==='j'?(p.type==='intl'||p.type==='dom'):p.type===ptype)&&hit(p));
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
   const one=p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`;
-  const OLD=2024;
+  const OLD=2024,KEEP=['SSCI','SCIE'];
   $('pubs').innerHTML=years.length?years.map(y=>{const l=list.filter(p=>p.year===y),body=l.map(one).join('');
     if(!y||y>=OLD)return `<div class="year"><b>${esc(y)}</b><div>${body}</div></div>`;
-    const idx=[...new Set(l.map(p=>p.index).filter(Boolean))].join(', ');
-    return `<div class="year old"><b>${esc(y)}</b><details${q?' open':''}><summary>${l.length} ${l.length>1?'articles':'article'}${idx?`<span class="mute"> (${esc(idx)})</span>`:''}</summary><div class="oldlist">${body}</div></details></div>`;
+    const top=l.filter(p=>KEEP.includes(p.index)),rest=l.filter(p=>!KEEP.includes(p.index));
+    const idx=[...new Set(rest.map(p=>p.index).filter(Boolean))].join(', ');
+    const fold=rest.length?`<details${q?' open':''}><summary>${top.length?'+ ':''}${rest.length} ${rest.length>1?'articles':'article'}${idx?`<span class="mute"> (${esc(idx)})</span>`:''}</summary><div class="oldlist">${rest.map(one).join('')}</div></details>`:'';
+    return `<div class="year${top.length?'':' old'}"><b>${esc(y)}</b><div>${top.map(one).join('')}${fold}</div></div>`;
   }).join(''):`<p class="mute">${esc(t('none'))}</p>`;
   const lite=(t,id)=>{const l=pubs.filter(p=>p.type===t&&hit(p)).sort((a,b)=>b.year-a.year);$(id).innerHTML=l.length?l.map(p=>`<li class="${p.year?'':'ny'}">${p.year?`<b>${esc(p.year)}</b>`:''}<span>${(p.doi||p.url)?`<a class="tl2" href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<small>${esc(p.authors)}${p.venue?' · '+esc(p.venue):''}</small></span></li>`).join(''):'<li class="mute">—</li>'};
   lite('review','review');lite('book','books');const grp=(types,id,unit)=>{const l=pubs.filter(p=>types.includes(p.type)&&hit(p)).sort((a,b)=>(b.date||String(b.year)).localeCompare(a.date||String(a.year)));
