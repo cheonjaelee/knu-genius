@@ -344,7 +344,7 @@ function renderPubs(){
   const list=pubs.filter(p=>(ptype==='j'?(p.type==='intl'||p.type==='dom'):p.type===ptype)&&hit(p));
   const years=[...new Set(list.map(p=>p.year))].sort((a,b)=>b-a);
   const one=p=>`<div class="pub"><div class="t"><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p.title_en||p.title)}</a>${p.index?`<span class="chip ${p.index==='KCI'?'k':''}">${esc(p.index)}</span>`:''}</div>${p.title_en?`<div class="ko" lang="ko">${esc(p.title)}</div>`:''}<div class="a">${esc(p.authors)}</div><div class="v">${esc(p.venue)}<span class="d">${esc(p.kci?'KCI':p.doi?'DOI':p.url?'Link':'Scholar')} ↗</span></div></div>`;
-  const OLD=2024,KEEP=['SSCI','SCIE'];
+  const OLD=2024,KEEP=['SSCI','SCIE','ESCI','Scopus','SCOPUS'];
   $('pubs').innerHTML=years.length?years.map(y=>{const l=list.filter(p=>p.year===y),body=l.map(one).join('');
     if(!y||y>=OLD)return `<div class="year"><b>${esc(y)}</b><div>${body}</div></div>`;
     const top=l.filter(p=>KEEP.includes(p.index)),rest=l.filter(p=>!KEEP.includes(p.index));
